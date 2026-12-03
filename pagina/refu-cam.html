@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Concepto: la noche de un evento. Fondo negro cálido, amarillo refu* solo para lo que importa,
    titulares en serif cursiva (como el logo refu*), los renders animados como protagonistas. */
@@ -42,9 +42,9 @@ img { max-width: 100%; display: block; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 section { padding-block: clamp(56px, 9vw, 112px); }
-h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
 h1 { font-size: clamp(2.4rem, 6.2vw, 4.6rem); line-height: 0.96; }
-h1 em, h2 em { font-style: italic; font-weight: 700; color: var(--accent-ink); background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%); padding-inline: 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--accent-ink); background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%); padding-inline: 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.02; }
 h3 { font-size: 1.3rem; line-height: 1.12; }
 p { margin: 0; }
@@ -172,7 +172,7 @@ p { margin: 0; }
 @media (max-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .features { grid-template-columns: minmax(0, 1fr); } }
 .feature { background: var(--bg); padding: 22px 22px 24px; display: grid; gap: 8px; align-content: start; }
-.feature h3 { font-family: var(--body); font-size: 1.02rem; font-weight: 600; letter-spacing: 0; }
+.feature h3 { font-family: var(--body); font-size: 1.02rem; font-weight: 400; letter-spacing: 0; }
 .feature p { font-size: 0.93rem; color: var(--muted); }
 .custom {
   margin-top: 22px; border-radius: var(--radius); padding: clamp(22px, 4vw, 36px); background: var(--accent); color: var(--on-accent);
@@ -186,7 +186,7 @@ p { margin: 0; }
 @media (max-width: 720px) { .privacy { grid-template-columns: minmax(0, 1fr); } }
 .priv { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
 .priv svg { width: 26px; height: 26px; color: var(--accent-ink); }
-.priv h3 { font-family: var(--body); font-size: 1.02rem; font-weight: 600; letter-spacing: 0; margin-bottom: 4px; }
+.priv h3 { font-family: var(--body); font-size: 1.02rem; font-weight: 400; letter-spacing: 0; margin-bottom: 4px; }
 .priv p { font-size: 0.94rem; color: var(--muted); }
 
 footer { border-top: 1px solid var(--line); padding-block: 36px 48px; display: grid; gap: 16px; }
