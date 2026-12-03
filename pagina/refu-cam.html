@@ -435,7 +435,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 <script>
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const PHOTOS = ["01", "02", "03", "07", "08", "09", "10", "11", "12", "13", "14", "17"].map((n) => `assets/foto-${n}.jpg`);
+  const PHOTOS = Array.from({ length: 16 }, (_, i) => `assets/galeria-${String(i + 1).padStart(2, "0")}.jpg`);
   const NAMES = ["Marta", "Dani", "Sofía", "Leo", "Inés", "Carlos", "Ana", "Bruno", "Nora", "Pablo", "Lucía", "Vera"];
 
   const cache = new Map();
@@ -458,7 +458,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 
   // ---------- player: los mismos modos que la app, dibujados en un canvas ----------
   class Player {
-    constructor(mode, size = 1) { this.size = size; this.mode = mode; this.t = 0; this.items = []; this.k = 0; this.acc = 0; this.held = null; this.w = 1; this.h = 1; this.idx = Math.floor(Math.random() * 12); }
+    constructor(mode, size = 1) { this.size = size; this.mode = mode; this.t = 0; this.items = []; this.k = 0; this.acc = 0; this.held = null; this.w = 1; this.h = 1; this.idx = Math.floor(Math.random() * PHOTOS.length); }
     next() { this.idx = (this.idx + 1) % pics.length; return { img: pics[this.idx], name: NAMES[this.idx % NAMES.length] }; }
     resize(w, h) { this.w = w; this.h = h; }
     setMode(m) { this.mode = m; this.items = []; this.acc = 0; this.t = 0; this.held = null; }
@@ -521,7 +521,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         else {
           c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 18 * p.s; c.shadowOffsetY = 8 * p.s;
           roundRect(c, 0, 0, p.w, p.h, 10 * p.s); c.fillStyle = "#111"; c.fill();
-          c.shadowColor = "transparent"; c.clip(); c.drawImage(it.img, 0, 0, p.w, p.h);
+          c.shadowColor = "transparent"; c.clip(); cover(c, it.img, 0, 0, p.w, p.h);
         }
         c.restore();
       }
