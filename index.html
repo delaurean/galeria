@@ -60,19 +60,15 @@ p { margin: 0; }
 .muted { color: var(--muted); }
 
 /* ---------- portada ---------- */
-.top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding-block: 10px; }
-.top .tagline { justify-self: end; text-align: right; font-size: 0.85rem; color: var(--muted); }
+.top { display: flex; justify-content: center; padding-block: 10px 0; margin-bottom: -18px; }
 footer .end img { filter: invert(1); }
 /* logo refu* en gris con el destello amarillo detrás */
 .brand { position: relative; display: grid; place-items: center; width: 132px; aspect-ratio: 1; }
-.brand svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.brand svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: girar 90s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .brand svg { animation: none; } }
 .brand img { position: relative; width: 108px; height: auto; filter: invert(0.5); }
-@media (max-width: 640px) {
-  .top { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; }
-  .top .spacer { display: none; }
-  .top .tagline { justify-self: center; text-align: center; }
-}
-.hero { padding-block: 8px 40px; display: grid; gap: 28px; }
+.hero { padding-block: 0 40px; display: grid; gap: 28px; }
 .hero-text { display: grid; gap: 18px; max-width: 880px; }
 .stage {
   position: relative; border-radius: var(--radius); overflow: hidden; background: #000;
@@ -212,12 +208,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 <body>
 
 <header class="wrap top">
-  <span class="spacer"></span>
   <div class="brand">
     <svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="var(--accent)" stroke-width="2.2"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></g></svg>
     <img data-asset="assets/logo-refu.png" alt="refu*" width="1029" height="381">
   </div>
-  <span class="tagline">refu cam · fotos en directo para eventos</span>
 </header>
 
 <main>
