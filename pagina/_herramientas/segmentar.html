@@ -1,0 +1,95 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Segmentar escenas</title>
+<style>
+  body { background: #222; color: #eee; font: 13px system-ui; margin: 0; padding: 8px; }
+  canvas { max-width: 100%; display: block; margin: 6px 0; }
+</style>
+<p id="estado">Cargando el modelo…</p>
+<div id="salida"></div>
+<script type="module">
+// Herramienta local (no se publica): recorta a las personas que están delante de la pantalla de cada escena.
+// Modelo: MediaPipe Image Segmenter con DeepLab v3 (clase 15 = persona), aplicado por trozos solapados.
+import { FilesetResolver, ImageSegmenter } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+const estado = document.getElementById("estado");
+const fileset = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+const seg = await ImageSegmenter.createFromOptions(fileset, {
+  baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/1/deeplab_v3.tflite" },
+  runningMode: "IMAGE",
+  outputCategoryMask: false,
+  outputConfidenceMasks: true,
+});
+estado.textContent = "Modelo listo.";
+
+const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+/** Probabilidad de "persona" para cada píxel del rectángulo (trozos cuadrados solapados con bordes suaves). */
+function personMap(img, R, tileFrac) {
+  const T = Math.round(Math.max(160, R.h * tileFrac));
+  const step = Math.round(T * 0.5);
+  const acc = new Float32Array(R.w * R.h), wsum = new Float32Array(R.w * R.h);
+  const tile = document.createElement("canvas"); tile.width = T; tile.height = T;
+  const tc = tile.getContext("2d", { willReadFrequently: true });
+  for (let ty = R.y - Math.round(T * 0.25); ty < R.y + R.h; ty += step) {
+    for (let tx = R.x - Math.round(T * 0.25); tx < R.x + R.w; tx += step) {
+      tc.fillStyle = "#000"; tc.fillRect(0, 0, T, T);
+      tc.drawImage(img, tx, ty, T, T, 0, 0, T, T);
+      const res = seg.segment(tile);
+      const m = res.confidenceMasks[15];
+      const arr = m.getAsFloat32Array(), mw = m.width, mh = m.height;
+      const x0 = Math.max(R.x, tx), x1 = Math.min(R.x + R.w, tx + T), y0 = Math.max(R.y, ty), y1 = Math.min(R.y + R.h, ty + T);
+      for (let y = y0; y < y1; y++) {
+        const v = (y - ty) / T, my = Math.min(mh - 1, v * mh), my0 = Math.floor(my), fy = my - my0, my1 = Math.min(mh - 1, my0 + 1);
+        const wy = Math.min(v, 1 - v);
+        for (let x = x0; x < x1; x++) {
+          const u = (x - tx) / T, mx = Math.min(mw - 1, u * mw), mx0 = Math.floor(mx), fx = mx - mx0, mx1 = Math.min(mw - 1, mx0 + 1);
+          const p = (arr[my0 * mw + mx0] * (1 - fx) + arr[my0 * mw + mx1] * fx) * (1 - fy) + (arr[my1 * mw + mx0] * (1 - fx) + arr[my1 * mw + mx1] * fx) * fy;
+          const w = Math.max(0.001, Math.min(u, 1 - u) * wy);
+          const i = (y - R.y) * R.w + (x - R.x);
+          acc[i] += p * w; wsum[i] += w;
+        }
+      }
+      res.close();
+    }
+  }
+  for (let i = 0; i < acc.length; i++) acc[i] = wsum[i] ? acc[i] / wsum[i] : 0;
+  return acc;
+}
+
+/**
+ * Recorte final: lo que el modelo ve como persona, más (si key > 0) lo muy oscuro delante de una
+ * pantalla clara, que da el detalle fino de pelo y dedos.
+ */
+window.segmentar = async ({ name, rect, tile = 0.8, lo = 0.3, hi = 0.6, key = 0, spark = 0, save = true }) => {
+  const img = await load(`/assets/${name}.jpg`);
+  const W = img.width, H = img.height;
+  const R = { x: Math.round(rect[0] * W), y: Math.round(rect[1] * H), w: Math.round((rect[2] - rect[0]) * W), h: Math.round((rect[3] - rect[1]) * H) };
+  const prob = personMap(img, R, tile);
+  const cv = document.createElement("canvas"); cv.width = R.w; cv.height = R.h;
+  const c = cv.getContext("2d"); c.drawImage(img, R.x, R.y, R.w, R.h, 0, 0, R.w, R.h);
+  const d = c.getImageData(0, 0, R.w, R.h), p = d.data;
+  let covered = 0;
+  for (let i = 0; i < prob.length; i++) {
+    const l = 0.2126 * p[i * 4] + 0.7152 * p[i * 4 + 1] + 0.0722 * p[i * 4 + 2];
+    // spark: destellos casi blancos (bengalas, focos) delante de la pantalla
+    const mn = Math.min(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]);
+    const a = Math.max(smooth(lo, hi, prob[i]), key ? Math.max(0, Math.min(1, (key - l) / 42)) : 0, spark ? Math.max(0, Math.min(1, (mn - spark) / 14)) : 0);
+    p[i * 4 + 3] = Math.round(a * 255);
+    if (a > 0.5) covered++;
+  }
+  c.putImageData(d, 0, 0);
+  // vista previa: la escena con la pantalla en magenta y el recorte encima
+  const pv = document.createElement("canvas"); pv.width = W; pv.height = H;
+  const pc = pv.getContext("2d"); pc.drawImage(img, 0, 0); pc.fillStyle = "#ff00ff"; pc.fillRect(R.x, R.y, R.w, R.h); pc.drawImage(cv, R.x, R.y);
+  const box = document.createElement("div"); box.innerHTML = `<b>${name}</b>`; box.appendChild(pv); document.getElementById("salida").prepend(box);
+  if (save) {
+    const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+    const res = await fetch(`/guardar/fg-${name.replace(/^escena-/, "")}.png`, { method: "PUT", body: blob });
+    return { name, rect: R, cubierto: `${Math.round((covered / prob.length) * 100)}%`, guardado: res.status, kb: Math.round(blob.size / 1024) };
+  }
+  return { name, rect: R, cubierto: `${Math.round((covered / prob.length) * 100)}%` };
+};
+estado.textContent = "Modelo listo. Usa window.segmentar({...}).";
+</script>
