@@ -51,7 +51,7 @@ h3 { font-size: 1.3rem; line-height: 1.12; }
 p { margin: 0; }
 .lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 60ch; }
 .eyebrow {
-  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink);
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: var(--accent-ink);
 }
 .section-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 5vw, 48px); max-width: 760px; }
 .muted { color: var(--muted); }
@@ -138,7 +138,7 @@ footer .end img { filter: invert(1); }
 .render-row.flip .stage { order: 2; }
 @media (max-width: 820px) { .render-row, .render-row.flip { grid-template-columns: minmax(0, 1fr); } .render-row.flip .stage { order: 0; } }
 .render-text { display: grid; gap: 10px; }
-.tag { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.tag { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
 
 /* ---------- para qué eventos ---------- */
 .events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -232,8 +232,8 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 
   <section class="wrap" aria-labelledby="como">
     <div class="section-head">
-      <span class="eyebrow">Cómo funciona</span>
-      <h2 id="como">Sin apps, sin registros. <em>Un QR y listo.</em></h2>
+      <span class="eyebrow">cómo funciona</span>
+      <h2 id="como">sin apps, sin registros. <em>un QR y listo.</em></h2>
       <p class="lead">Funciona en cualquier móvil (iPhone y Android) y también en un ordenador con webcam. Todo pasa en el navegador.</p>
     </div>
     <div class="steps">
@@ -245,7 +245,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
           <small>Escanea con la cámara del móvil</small>
         </div>
         <span class="step-num">1</span>
-        <h3>Escanean el QR</h3>
+        <h3>escanean el QR</h3>
         <p>En las mesas, en la entrada o en la propia pantalla. Lleva a una dirección con el nombre del evento, por ejemplo <em>refu-cam.vercel.app/boda-ana-y-leo</em>.</p>
       </div>
       <div class="step">
@@ -264,7 +264,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
           </div>
         </div>
         <span class="step-num">2</span>
-        <h3>Se hacen la foto con filtro</h3>
+        <h3>se hacen la foto con filtro</h3>
         <p>Ven el filtro en directo antes de disparar. Pueden elegir el formato, usar el temporizador o subir una foto de su galería.</p>
       </div>
       <div class="step">
@@ -280,7 +280,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
           </div>
         </div>
         <span class="step-num">3</span>
-        <h3>Nombre y email, si quieren</h3>
+        <h3>nombre y email, si quieren</h3>
         <p>Es opcional. Quien deja su email entra en el sorteo del evento. El nombre puede salir junto a la foto.</p>
       </div>
       <div class="step">
@@ -297,7 +297,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
           </div>
         </div>
         <span class="step-num">4</span>
-        <h3>Sale en la pantalla</h3>
+        <h3>sale en la pantalla</h3>
         <p>La foto entra en la pantalla al momento, delante de las demás. Si se quiere, lleva el logo del evento dentro.</p>
       </div>
     </div>
@@ -305,32 +305,32 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 
   <section class="wrap" aria-labelledby="eventos">
     <div class="section-head">
-      <span class="eyebrow">En tu evento</span>
-      <h2 id="eventos">Una pantalla que <em>se llena sola.</em></h2>
+      <span class="eyebrow">en tu evento</span>
+      <h2 id="eventos">una pantalla que <em>se llena sola.</em></h2>
       <p class="lead">Sirve una pared LED, un proyector o una tele grande. La pantalla se convierte en el álbum en directo de la noche y la gente se acerca a buscarse.</p>
     </div>
     <div class="renders">
       <div class="render-row">
         <div class="stage"><canvas class="scene" data-scene="empresa-escenario" width="1600" height="1143" role="img" aria-label="Evento de empresa: pantalla grande con un mosaico de fotos de los asistentes"></canvas></div>
         <div class="render-text">
-          <span class="tag">Cena de empresa · Mosaico</span>
-          <h3>La sala entera en una pantalla</h3>
+          <span class="tag">cena de empresa · mosaico</span>
+          <h3>la sala entera en una pantalla</h3>
           <p class="muted">En una cena de fin de año o en una convención, el mosaico va cambiando las fotos poco a poco y las nuevas entran primero. Entre ponencia y ponencia, la pantalla es de los invitados.</p>
         </div>
       </div>
       <div class="render-row flip">
         <div class="stage"><canvas class="scene" data-scene="cumple-pantalla" width="1600" height="1067" role="img" aria-label="Fiesta en casa: pantalla al aire libre junto a la piscina con fotos cayendo como polaroids"></canvas></div>
         <div class="render-text">
-          <span class="tag">Cumpleaños en casa · Cayendo</span>
-          <h3>También con una tele o un proyector</h3>
+          <span class="tag">cumpleaños en casa · cayendo</span>
+          <h3>también con una tele o un proyector</h3>
           <p class="muted">No hace falta un gran escenario: una pantalla en el jardín o un proyector en la pared bastan. Las fotos caen como polaroids y en una pantalla táctil se pueden coger y lanzar.</p>
         </div>
       </div>
       <div class="render-row">
         <div class="stage"><canvas class="scene" data-scene="empresa-publico" width="1600" height="1067" role="img" aria-label="Congreso con una pantalla LED panorámica donde vuelan fotos de los asistentes"></canvas></div>
         <div class="render-text">
-          <span class="tag">Congreso o lanzamiento · Vuelo</span>
-          <h3>Pantallas panorámicas</h3>
+          <span class="tag">congreso o lanzamiento · vuelo</span>
+          <h3>pantallas panorámicas</h3>
           <p class="muted">El modo Vuelo se adapta a cualquier forma de pantalla: las fotos vienen desde el fondo hacia el público y, de vez en cuando, pasa volando el logo de la marca.</p>
         </div>
       </div>
@@ -342,9 +342,9 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       <h2 id="para">múltiples espacios de acción, <em>publicidad, cultura y entretenimiento.</em></h2>
     </div>
     <div class="events">
-      <div class="event"><img src="assets/escena-boda-novia.jpg" alt="Invitados de una boda levantando a la novia" loading="lazy"><div><h3>Bodas</h3><p>Las fotos de los invitados, en directo y en el álbum de los novios al día siguiente.</p></div></div>
-      <div class="event"><img src="assets/escena-boda-luces.jpg" alt="Amigos bailando bajo guirnaldas de luces" loading="lazy"><div><h3>Cumpleaños y fiestas</h3><p>Una pantalla con las fotos de la noche y un sorteo para animar a participar.</p></div></div>
-      <div class="event"><img src="assets/escena-fiesta-baile.jpg" alt="Gente bailando en una gala con luz morada" loading="lazy"><div><h3>Cenas de empresa</h3><p>El logo de la empresa dentro de las fotos o solo en la pantalla. El álbum, para el equipo.</p></div></div>
+      <div class="event"><img src="assets/escena-boda-novia.jpg" alt="Invitados de una boda levantando a la novia" loading="lazy"><div><h3>bodas</h3><p>Las fotos de los invitados, en directo y en el álbum de los novios al día siguiente.</p></div></div>
+      <div class="event"><img src="assets/escena-boda-luces.jpg" alt="Amigos bailando bajo guirnaldas de luces" loading="lazy"><div><h3>cumpleaños y fiestas</h3><p>Una pantalla con las fotos de la noche y un sorteo para animar a participar.</p></div></div>
+      <div class="event"><img src="assets/escena-fiesta-baile.jpg" alt="Gente bailando en una gala con luz morada" loading="lazy"><div><h3>cenas de empresa</h3><p>El logo de la empresa dentro de las fotos o solo en la pantalla. El álbum, para el equipo.</p></div></div>
     </div>
   </section>
 
@@ -354,79 +354,79 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       <p class="lead">Al sacar una foto, los usuarios pueden elegir si la suben Natural, o con algún efecto gráfico.</p>
     </div>
     <div class="filters">
-      <div class="filter"><img src="assets/filtro-natural.jpg" alt="Selfie de grupo sin filtro" loading="lazy"><h3>Natural</h3><p>La foto tal cual, sin ningún efecto.</p></div>
-      <div class="filter"><img src="assets/filtro-invertir.jpg" alt="Selfie de grupo con el filtro Invertir" loading="lazy"><h3>Invertir</h3><p>En negativo, para fotos que no se parecen a ninguna otra.</p></div>
-      <div class="filter"><img src="assets/filtro-cine.jpg" alt="Selfie de grupo con el filtro Cine" loading="lazy"><h3>Cine</h3><p>Contraste, grano fino y color de foto profesional.</p></div>
-      <div class="filter"><img src="assets/filtro-amarillo.jpg" alt="Selfie de grupo con el filtro Amarillo" loading="lazy"><h3>Amarillo refu*</h3><p>Blanco y negro claro con las luces en amarillo. La firma de refu*.</p></div>
+      <div class="filter"><img src="assets/filtro-natural.jpg" alt="Selfie de grupo sin filtro" loading="lazy"><h3>natural</h3><p>La foto tal cual, sin ningún efecto.</p></div>
+      <div class="filter"><img src="assets/filtro-invertir.jpg" alt="Selfie de grupo con el filtro Invertir" loading="lazy"><h3>invertir</h3><p>En negativo, para fotos que no se parecen a ninguna otra.</p></div>
+      <div class="filter"><img src="assets/filtro-cine.jpg" alt="Selfie de grupo con el filtro Cine" loading="lazy"><h3>cine</h3><p>Contraste, grano fino y color de foto profesional.</p></div>
+      <div class="filter"><img src="assets/filtro-amarillo.jpg" alt="Selfie de grupo con el filtro Amarillo" loading="lazy"><h3>amarillo refu*</h3><p>Blanco y negro claro con las luces en amarillo. La firma de refu*.</p></div>
     </div>
     <div class="note"><span class="muted">*Los filtros pueden customizarse según el estilo y gráfica de cada evento o marca.</span></div>
   </section>
 
   <section class="wrap" aria-labelledby="modos">
     <div class="section-head">
-      <span class="eyebrow">La pantalla</span>
-      <h2 id="modos">Cuatro formas de <em>mostrar las fotos.</em></h2>
+      <span class="eyebrow">la pantalla</span>
+      <h2 id="modos">cuatro formas de <em>mostrar las fotos.</em></h2>
       <p class="lead">El modo y la velocidad se cambian en directo, durante el evento. Prueba a coger una foto y lanzarla en los modos Vuelo y Cayendo.</p>
     </div>
     <div class="modes">
-      <div class="mode"><canvas class="mini" data-mode="fly" width="960" height="540" aria-label="Modo Vuelo"></canvas><div><h3>Vuelo</h3><p>Las fotos vienen desde el fondo hacia la cámara, repartidas por toda la pantalla. Cada cierto número de fotos pasa el logo.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
-      <div class="mode"><canvas class="mini" data-mode="fall" width="960" height="540" aria-label="Modo Cayendo"></canvas><div><h3>Cayendo</h3><p>Polaroids que caen en tres planos de profundidad. En una pantalla táctil, la gente las coge y las lanza.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
-      <div class="mode"><canvas class="mini" data-mode="mosaic" width="960" height="540" aria-label="Modo Mosaico"></canvas><div><h3>Mosaico</h3><p>Muchas fotos a la vez. Una casilla cambia cada pocos segundos, sin repetir ninguna.</p></div></div>
-      <div class="mode"><canvas class="mini" data-mode="single" width="960" height="540" aria-label="Modo Una a una"></canvas><div><h3>Una a una</h3><p>Cada foto a pantalla completa, con un fundido suave y el nombre de quien la hizo.</p></div></div>
+      <div class="mode"><canvas class="mini" data-mode="fly" width="960" height="540" aria-label="Modo Vuelo"></canvas><div><h3>vuelo</h3><p>Las fotos vienen desde el fondo hacia la cámara, repartidas por toda la pantalla. Cada cierto número de fotos pasa el logo.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
+      <div class="mode"><canvas class="mini" data-mode="fall" width="960" height="540" aria-label="Modo Cayendo"></canvas><div><h3>cayendo</h3><p>Polaroids que caen en tres planos de profundidad. En una pantalla táctil, la gente las coge y las lanza.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
+      <div class="mode"><canvas class="mini" data-mode="mosaic" width="960" height="540" aria-label="Modo Mosaico"></canvas><div><h3>mosaico</h3><p>Muchas fotos a la vez. Una casilla cambia cada pocos segundos, sin repetir ninguna.</p></div></div>
+      <div class="mode"><canvas class="mini" data-mode="single" width="960" height="540" aria-label="Modo Una a una"></canvas><div><h3>una a una</h3><p>Cada foto a pantalla completa, con un fundido suave y el nombre de quien la hizo.</p></div></div>
     </div>
   </section>
 
   <section class="wrap" aria-labelledby="funciones">
     <div class="section-head">
-      <span class="eyebrow">Qué incluye</span>
-      <h2 id="funciones">Pensado para que <em>la noche fluya.</em></h2>
+      <span class="eyebrow">qué incluye</span>
+      <h2 id="funciones">pensado para que <em>la noche fluya.</em></h2>
       <p class="lead">Nosotros nos ocupamos de la parte técnica. Esto es lo que tiene el sistema hoy:</p>
     </div>
     <div class="features">
-      <div class="feature"><h3>Tu logo, dentro o fuera</h3><p>El logo del cliente puede ir dentro de cada foto, en la esquina que elijas, o quedarse fuera: en la web de los invitados y volando por la pantalla, con las fotos limpias.</p></div>
-      <div class="feature"><h3>Dirección y QR propios</h3><p>Cada evento tiene su dirección con su nombre y su QR, listo para imprimir.</p></div>
-      <div class="feature"><h3>Moderación en directo</h3><p>Cualquier foto se puede ocultar al instante desde un panel privado. Desaparece de la pantalla en segundos.</p></div>
-      <div class="feature"><h3>Las nuevas, primero</h3><p>Cuando llega una foto, pasa delante. Después la pantalla sigue repasando todas.</p></div>
-      <div class="feature"><h3>Cinco formatos</h3><p>El de la cámara, 4:3, 16:9, vertical 9:16 o cuadrado. También se puede subir una foto de la galería.</p></div>
-      <div class="feature"><h3>Ajustes en directo</h3><p>Modo, velocidad, nombres sí o no y frecuencia del logo, sin parar la pantalla.</p></div>
-      <div class="feature"><h3>Aguanta cortes de wifi</h3><p>Si cae la conexión, la pantalla sigue con las fotos que ya tiene y recupera las nuevas al volver.</p></div>
-      <div class="feature"><h3>Sorteo integrado</h3><p>Entre quienes dejan su email, con un clic. Una persona, una participación.</p></div>
+      <div class="feature"><h3>tu logo, dentro o fuera</h3><p>El logo del cliente puede ir dentro de cada foto, en la esquina que elijas, o quedarse fuera: en la web de los invitados y volando por la pantalla, con las fotos limpias.</p></div>
+      <div class="feature"><h3>dirección y QR propios</h3><p>Cada evento tiene su dirección con su nombre y su QR, listo para imprimir.</p></div>
+      <div class="feature"><h3>moderación en directo</h3><p>Cualquier foto se puede ocultar al instante desde un panel privado. Desaparece de la pantalla en segundos.</p></div>
+      <div class="feature"><h3>las nuevas, primero</h3><p>Cuando llega una foto, pasa delante. Después la pantalla sigue repasando todas.</p></div>
+      <div class="feature"><h3>cinco formatos</h3><p>El de la cámara, 4:3, 16:9, vertical 9:16 o cuadrado. También se puede subir una foto de la galería.</p></div>
+      <div class="feature"><h3>ajustes en directo</h3><p>Modo, velocidad, nombres sí o no y frecuencia del logo, sin parar la pantalla.</p></div>
+      <div class="feature"><h3>aguanta cortes de wifi</h3><p>Si cae la conexión, la pantalla sigue con las fotos que ya tiene y recupera las nuevas al volver.</p></div>
+      <div class="feature"><h3>sorteo integrado</h3><p>Entre quienes dejan su email, con un clic. Una persona, una participación.</p></div>
     </div>
     <div class="custom">
-      <h3>¿Quieres algo que no está en la lista?</h3>
+      <h3>¿quieres algo que no está en la lista?</h3>
       <p>refu cam es desarrollo propio, así que se puede adaptar: filtros nuevos, otros modos de pantalla, dinámicas para el público o salidas especiales, como proyecciones sobre arquitectura o dibujos del público que salen por un láser.</p>
     </div>
   </section>
 
   <section class="wrap" aria-labelledby="privacidad">
     <div class="section-head">
-      <span class="eyebrow">Privacidad y álbum</span>
-      <h2 id="privacidad">Las fotos son <em>de tu evento.</em></h2>
+      <span class="eyebrow">privacidad y álbum</span>
+      <h2 id="privacidad">las fotos son <em>de tu evento.</em></h2>
     </div>
     <div class="privacy">
       <div class="priv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-        <div><h3>Consentimiento antes de la cámara</h3><p>Antes de abrir la cámara, cada invitado acepta que su foto salga en la pantalla y en el álbum. Solo se pregunta una vez.</p></div>
+        <div><h3>consentimiento antes de la cámara</h3><p>Antes de abrir la cámara, cada invitado acepta que su foto salga en la pantalla y en el álbum. Solo se pregunta una vez.</p></div>
       </div>
       <div class="priv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        <div><h3>Email opcional, solo para el sorteo</h3><p>Nunca aparece en la pantalla ni en el álbum. Solo lo ve la organización.</p></div>
+        <div><h3>email opcional, solo para el sorteo</h3><p>Nunca aparece en la pantalla ni en el álbum. Solo lo ve la organización.</p></div>
       </div>
       <div class="priv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
-        <div><h3>Ninguna foto fuera de lugar</h3><p>Las fotos se pueden ocultar o borrar en cualquier momento, y si un invitado lo pide, se retira la suya.</p></div>
+        <div><h3>ninguna foto fuera de lugar</h3><p>Las fotos se pueden ocultar o borrar en cualquier momento, y si un invitado lo pide, se retira la suya.</p></div>
       </div>
       <div class="priv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
-        <div><h3>Álbum para el cliente</h3><p>Al terminar, el cliente recibe un enlace privado a su álbum para ver las fotos y descargarlas todas de una vez.</p></div>
+        <div><h3>álbum para el cliente</h3><p>Al terminar, el cliente recibe un enlace privado a su álbum para ver las fotos y descargarlas todas de una vez.</p></div>
       </div>
       <div class="priv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>
-        <div><h3>Borrado cuando tú digas</h3><p>Las fotos se guardan hasta que el cliente tiene su álbum. Después se pueden borrar todas de una vez.</p></div>
+        <div><h3>borrado cuando tú digas</h3><p>Las fotos se guardan hasta que el cliente tiene su álbum. Después se pueden borrar todas de una vez.</p></div>
       </div>
       <div class="priv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        <div><h3>Sin cuentas ni apps</h3><p>Los invitados no se registran ni instalan nada. No se pide ningún dato aparte de la foto y, si quieren, nombre y email.</p></div>
+        <div><h3>sin cuentas ni apps</h3><p>Los invitados no se registran ni instalan nada. No se pide ningún dato aparte de la foto y, si quieren, nombre y email.</p></div>
       </div>
     </div>
   </section>
