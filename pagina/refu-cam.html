@@ -148,6 +148,10 @@ footer .end img { filter: invert(1); }
 .field { font-size: 11px; background: #1c1c1a; border: 1px solid #2c2c28; border-radius: 8px; padding: 8px 10px; color: #eee; }
 .hint { font-size: 9.5px; line-height: 1.35; color: #9a988e; text-align: center; }
 .hint strong { color: #fff; }
+.cta-wrap { text-align: center; }
+.cta { display: inline-block; font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; background: var(--accent); color: var(--on-accent); text-decoration: none; border-radius: 99px; padding: 18px 38px; box-shadow: 0 10px 30px rgba(0,0,0,.15); transition: transform .2s ease, box-shadow .2s ease; }
+.cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0,0,0,.2); }
+.cta:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
 .btn-y { font-size: 11px; font-weight: 700; background: var(--accent); color: var(--on-accent); text-align: center; border-radius: 99px; padding: 9px; }
 .qr-card {
   aspect-ratio: 9 / 18.5; width: 100%; max-width: 250px; margin-inline: auto; border-radius: 26px; background: #f4f3ee; color: #111;
@@ -336,6 +340,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       </div>
     </div>
   </section>
+
+  <div class="wrap cta-wrap">
+    <a class="cta" href="https://refu-cam.vercel.app/refu" target="_blank" rel="noopener">PRUEBA LA CÁMARA!</a>
+  </div>
 
   <section class="wrap" aria-labelledby="reproduccion">
     <div class="section-head">
