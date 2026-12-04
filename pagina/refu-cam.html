@@ -303,7 +303,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     </div>
     <div class="reproductor">
     <div class="stage" id="hero-stage">
-      <canvas id="hero" width="1600" height="1067" role="img" aria-label="Fiesta con una pantalla LED gigante donde vuelan las fotos de los invitados"></canvas>
+      <canvas id="hero" data-mode="fly" width="1600" height="900" role="img" aria-label="Pantalla donde aparecen las fotos de los invitados"></canvas>
     </div>
     <div class="stage-bar">
       <div class="chips" role="group" aria-label="Modo de la pantalla">
@@ -312,7 +312,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <button class="chip" data-mode="mosaic" aria-pressed="false">Mosaico</button>
         <button class="chip" data-mode="single" aria-pressed="false">Una a una</button>
       </div>
-      <span class="caption">Simulación: así se vería en una pared LED. Cambia el modo de la pantalla.</span>
+      <span class="caption">Cambia el modo de la pantalla. En Vuelo y Cayendo puedes coger una foto y lanzarla.</span>
     </div>
     </div>
   </section>
@@ -660,7 +660,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   // quad: esquinas reales de una pantalla en perspectiva (px de la foto); el player se deforma para encajar.
   // front: zonas de la foto que van por delante de la pantalla (px), p. ej. una maceta.
   const SCENES = {
-    "escenario-publico": { rect: [0.1844, 0.2549, 0.8669, 0.70], fg: "fg-escenario-publico", mode: "fly", size: 1.6 },
     "empresa-escenario": { rect: [0.2443, 0.3022, 0.7238, 0.7205], fg: "fg-empresa-escenario", mode: "mosaic", size: 1 },
     "empresa-publico": { rect: [0.2325, 0.3196, 0.8025, 0.5585], fg: "fg-empresa-publico", mode: "fly", size: 1.8 },
     "cumple-pantalla": {
@@ -792,7 +791,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   (async () => {
     pics = (await Promise.all(PHOTOS.map(load))).filter(Boolean);
     logo = await load("assets/logo-refu.png");
-    const hero = await makeScene(document.getElementById("hero"), "escenario-publico");
+    const hero = makeMini(document.getElementById("hero"));
     add(hero);
     document.querySelectorAll(".chip[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
       document.querySelectorAll(".chip[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
