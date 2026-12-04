@@ -58,6 +58,7 @@ p { margin: 0; }
 }
 .section-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 5vw, 48px); max-width: 760px; }
 .muted { color: var(--muted); }
+.hl { background: var(--accent); color: var(--on-accent); padding: 0.05em 0.3em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* ---------- portada ---------- */
 .top { display: flex; justify-content: center; padding-block: 10px 0; margin-bottom: -18px; }
@@ -238,7 +239,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   <section class="wrap" aria-labelledby="como">
     <div class="section-head">
       <h2 id="como">un QR <em>y listo!</em></h2>
-      <p class="lead">Funciona en cualquier móvil (iPhone y Android) y también en un ordenador con webcam. Todo pasa en el navegador.</p>
+      <p class="lead"><span class="hl">sin apps, sin registros</span>, funciona en cualquier móvil (iPhone y Android) y también en un ordenador con webcam!</p>
     </div>
     <div class="steps">
       <div class="step">
