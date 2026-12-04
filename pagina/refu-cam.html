@@ -74,6 +74,7 @@ footer .end img { filter: invert(1); }
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 .stage canvas { display: block; width: 100%; height: auto; }
+.reproductor { display: grid; gap: 28px; }
 .stage-bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
 }
@@ -222,18 +223,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       <h1 id="titulo">galería*<span class="sub"><em>álbum de fotos colaborativo</em></span></h1>
       <p class="lead">Con refu cam, cada móvil es un fotomatón. Los invitados escanean un QR, se hacen una foto con un filtro y, en unos segundos, aparece en la pantalla o en la proyección del evento.</p>
     </div>
-    <div class="stage" id="hero-stage">
-      <canvas id="hero" width="1600" height="1067" role="img" aria-label="Fiesta con una pantalla LED gigante donde vuelan las fotos de los invitados"></canvas>
-    </div>
-    <div class="stage-bar">
-      <div class="chips" role="group" aria-label="Modo de la pantalla">
-        <button class="chip" data-mode="fly" aria-pressed="true">Vuelo</button>
-        <button class="chip" data-mode="fall" aria-pressed="false">Cayendo</button>
-        <button class="chip" data-mode="mosaic" aria-pressed="false">Mosaico</button>
-        <button class="chip" data-mode="single" aria-pressed="false">Una a una</button>
-      </div>
-      <span class="caption">Simulación: así se vería en una pared LED. Cambia el modo de la pantalla.</span>
-    </div>
   </section>
 
   <section class="wrap" aria-labelledby="como">
@@ -305,6 +294,26 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <h3>Súmate al álbum</h3>
         <p>La foto entra en la pantalla al momento, delante de las demás. Si se quiere, lleva el logo del evento dentro.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="reproduccion">
+    <div class="section-head">
+      <h2 id="reproduccion">modos de reproducción</h2>
+    </div>
+    <div class="reproductor">
+    <div class="stage" id="hero-stage">
+      <canvas id="hero" width="1600" height="1067" role="img" aria-label="Fiesta con una pantalla LED gigante donde vuelan las fotos de los invitados"></canvas>
+    </div>
+    <div class="stage-bar">
+      <div class="chips" role="group" aria-label="Modo de la pantalla">
+        <button class="chip" data-mode="fly" aria-pressed="true">Vuelo</button>
+        <button class="chip" data-mode="fall" aria-pressed="false">Cayendo</button>
+        <button class="chip" data-mode="mosaic" aria-pressed="false">Mosaico</button>
+        <button class="chip" data-mode="single" aria-pressed="false">Una a una</button>
+      </div>
+      <span class="caption">Simulación: así se vería en una pared LED. Cambia el modo de la pantalla.</span>
+    </div>
     </div>
   </section>
 
