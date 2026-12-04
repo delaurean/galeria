@@ -99,6 +99,10 @@ footer .end img { filter: invert(1); }
   font-family: var(--display); font-style: italic; font-weight: 700; font-size: 1.1rem; color: var(--accent-ink);
 }
 .step p { color: var(--muted); font-size: 0.96rem; }
+/* número, título y texto del paso juntos */
+.step-num { font-style: normal; font-weight: 400; font-size: 1.3rem; color: var(--fg); line-height: 1; margin-bottom: -12px; }
+.step h3 { line-height: 1.1; }
+.step h3 + p { margin-top: -6px; }
 .device {
   aspect-ratio: 9 / 18.5; width: 100%; max-width: 250px; margin-inline: auto; border-radius: 34px;
   background: #000; color: #eee; border: 9px solid #222220; box-shadow: 0 18px 50px rgba(0,0,0,.3), inset 0 0 0 1px #3a3a35;
@@ -251,7 +255,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
           <small>Escanea con la cámara del móvil</small>
         </div>
         <span class="step-num">1</span>
-        <h3>escanean el QR</h3>
+        <h3>Escanea el QR</h3>
         <p>En las mesas, en la entrada o en la propia pantalla. Lleva a una dirección con el nombre del evento, por ejemplo <em>refu-cam.vercel.app/boda-ana-y-leo</em>.</p>
       </div>
       <div class="step">
@@ -270,7 +274,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
           </div>
         </div>
         <span class="step-num">2</span>
-        <h3>se hacen la foto con filtro</h3>
+        <h3>Customiza tu foto</h3>
         <p>Ven el filtro en directo antes de disparar. Pueden elegir el formato, usar el temporizador o subir una foto de su galería.</p>
       </div>
       <div class="step">
@@ -286,7 +290,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
           </div>
         </div>
         <span class="step-num">3</span>
-        <h3>nombre y email, si quieren</h3>
+        <h3>Agrega tus datos</h3>
         <p>Es opcional. Quien deja su email entra en el sorteo del evento. El nombre puede salir junto a la foto.</p>
       </div>
       <div class="step">
@@ -303,7 +307,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
           </div>
         </div>
         <span class="step-num">4</span>
-        <h3>sale en la pantalla</h3>
+        <h3>Súmate al álbum</h3>
         <p>La foto entra en la pantalla al momento, delante de las demás. Si se quiere, lleva el logo del evento dentro.</p>
       </div>
     </div>
