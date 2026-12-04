@@ -151,10 +151,14 @@ footer .end img { filter: invert(1); }
 .field { font-size: 11px; background: #1c1c1a; border: 1px solid #2c2c28; border-radius: 8px; padding: 8px 10px; color: #eee; }
 .hint { font-size: 9.5px; line-height: 1.35; color: #9a988e; text-align: center; }
 .hint strong { color: #fff; }
-.cta-wrap { text-align: center; }
-.cta { display: inline-block; font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; background: var(--accent); color: var(--on-accent); text-decoration: none; border-radius: 99px; padding: 18px 38px; box-shadow: 0 10px 30px rgba(0,0,0,.15); transition: transform .2s ease, box-shadow .2s ease; }
-.cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0,0,0,.2); }
-.cta:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
+.cta-wrap { display: flex; justify-content: center; }
+.cta { position: relative; display: grid; place-items: center; width: clamp(220px, 28vw, 300px); aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: #777; text-decoration: none; transition: transform .3s ease; }
+.cta svg { position: absolute; inset: 18%; width: 64%; height: 64%; animation: girar 60s linear infinite; }
+.cta span { position: relative; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: .95; text-align: center; letter-spacing: -.01em; }
+.cta:hover { transform: scale(1.04); }
+.cta:hover svg { animation-duration: 12s; }
+.cta:focus-visible { outline: 3px solid var(--fg); outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .cta svg { animation: none; } }
 .btn-y { font-size: 11px; font-weight: 700; background: var(--accent); color: var(--on-accent); text-align: center; border-radius: 99px; padding: 9px; }
 .qr-card {
   aspect-ratio: 9 / 18.5; width: 100%; max-width: 250px; margin-inline: auto; border-radius: 26px; background: #f4f3ee; color: #111;
@@ -347,7 +351,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   </section>
 
   <div class="wrap cta-wrap">
-    <a class="cta" href="https://refu-cam.vercel.app/refu" target="_blank" rel="noopener">PRUEBA LA CÁMARA!</a>
+    <a class="cta" href="https://refu-cam.vercel.app/refu" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><line x1="50" y1="50" x2="100.0" y2="50.0"/><line x1="50" y1="50" x2="85.4" y2="85.4"/><line x1="50" y1="50" x2="50.0" y2="100.0"/><line x1="50" y1="50" x2="14.6" y2="85.4"/><line x1="50" y1="50" x2="0.0" y2="50.0"/><line x1="50" y1="50" x2="14.6" y2="14.6"/><line x1="50" y1="50" x2="50.0" y2="0.0"/><line x1="50" y1="50" x2="85.4" y2="14.6"/></svg><span>prueba la<br>cámara en<br>acción!</span></a>
   </div>
 
   <section class="wrap" aria-labelledby="reproduccion">
