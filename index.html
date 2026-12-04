@@ -37,6 +37,20 @@ body {
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
+/* fondo: manchas suaves de gris (el actual) y un gris más claro, fijas detrás de todo */
+body::before {
+  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 22% 18%, #ebebeb 0%, rgba(235,235,235,0) 100%),
+    radial-gradient(30% 26% at 88% 8%, #eeeeee 0%, rgba(238,238,238,0) 100%),
+    radial-gradient(34% 30% at 70% 46%, #e2e2e2 0%, rgba(226,226,226,0) 100%),
+    radial-gradient(36% 28% at 40% 84%, #ececec 0%, rgba(236,236,236,0) 100%),
+    radial-gradient(30% 34% at 12% 60%, #bdbdbd 0%, rgba(189,189,189,0) 100%),
+    radial-gradient(34% 26% at 92% 92%, #c0c0c0 0%, rgba(192,192,192,0) 100%),
+    radial-gradient(28% 22% at 55% 12%, #c2c2c2 0%, rgba(194,194,194,0) 100%),
+    var(--bg);
+  filter: blur(40px);
+}
 img { max-width: 100%; display: block; }
 .wrap {
   max-width: 1160px;
