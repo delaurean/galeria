@@ -82,6 +82,18 @@ footer .end img { filter: invert(1); }
 @media (prefers-reduced-motion: reduce) { .brand svg { animation: none; } }
 .brand img { position: relative; width: 108px; height: auto; filter: invert(0.5); }
 .hero { padding-block: 0 40px; display: grid; gap: 28px; }
+/* slider de fotos */
+.slider { display: grid; gap: 14px; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: var(--radius); scrollbar-width: none; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22); }
+.slides::-webkit-scrollbar { display: none; }
+.slides:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.slide { flex: 0 0 100%; margin: 0; aspect-ratio: 16 / 9; scroll-snap-align: start; background: #000; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.slider-nav { display: flex; align-items: center; gap: 12px; }
+.dots { display: flex; gap: 8px; }
+.dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.25); cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--accent-ink); }
+@media (prefers-reduced-motion: reduce) { .slides { scroll-behavior: auto; } }
 .hero-text { display: grid; gap: 18px; max-width: 880px; }
 .stage {
   position: relative; border-radius: var(--radius); overflow: hidden; background: #000;
@@ -238,6 +250,18 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     <div class="hero-text">
       <h1 id="titulo">galería*<span class="sub"><em>álbum de fotos colaborativo</em></span></h1>
       <p class="lead">Con refu cam, cada móvil es un fotomatón. Los invitados escanean un QR, se hacen una foto con un filtro y, en unos segundos, aparece en la pantalla o en la proyección del evento.</p>
+    </div>
+    <div class="slider" role="region" aria-roledescription="carrusel" aria-label="Ejemplos de refu cam">
+      <div class="slides" id="slides" tabindex="0">
+        <figure class="slide"><img src="assets/slide-01.jpg" alt="Pantalla en una fachada con un mosaico de fotos de invitados" width="1600" height="902"></figure>
+        <figure class="slide"><img src="assets/slide-02.jpg" alt="Pantalla gigante en un vestíbulo con fotos que vuelan" width="1600" height="900" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/slide-03.jpg" alt="Una persona fotografía con su móvil una pantalla con fotos de invitados" width="1254" height="1254" loading="lazy" style="object-position: 50% 40%"></figure>
+      </div>
+      <div class="slider-nav">
+        <button class="chip" id="slide-prev" aria-label="Foto anterior">←</button>
+        <div class="dots" id="slide-dots"></div>
+        <button class="chip" id="slide-next" aria-label="Foto siguiente">→</button>
+      </div>
     </div>
   </section>
 
@@ -825,5 +849,25 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     shots.forEach((im, i) => (im.style.opacity = i === f ? "1" : "0"));
     chips.forEach((ch, i) => ch.classList.toggle("on", i === f));
   }, 1800);
+
+  // slider de fotos de la portada: flechas, puntos, deslizar y avance automático
+  const track = document.getElementById("slides");
+  if (track) {
+    const slides = [...track.children], dots = document.getElementById("slide-dots");
+    const btns = slides.map((_, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Foto ${i + 1}`); b.addEventListener("click", () => go(i)); dots.append(b); return b; });
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i) => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth });
+    const mark = () => btns.forEach((b, i) => b.setAttribute("aria-current", String(i === current())));
+    track.addEventListener("scroll", () => requestAnimationFrame(mark), { passive: true });
+    document.getElementById("slide-prev").addEventListener("click", () => go(current() - 1));
+    document.getElementById("slide-next").addEventListener("click", () => go(current() + 1));
+    mark();
+    let paused = false;
+    track.parentElement.addEventListener("pointerenter", () => (paused = true));
+    track.parentElement.addEventListener("pointerleave", () => (paused = false));
+    track.addEventListener("focusin", () => (paused = true));
+    track.addEventListener("focusout", () => (paused = false));
+    if (!reduce) setInterval(() => { if (!paused && !document.hidden) go(current() + 1); }, 5000);
+  }
 })();
 </script>
