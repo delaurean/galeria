@@ -1,0 +1,885 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>galería · refu cam</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Concepto: la noche de un evento. Fondo negro cálido, amarillo refu* solo para lo que importa,
+   titulares en serif cursiva (como el logo refu*), los renders animados como protagonistas. */
+:root {
+  --bg: #cccccc;     /* gris claro */
+  --panel: #d6d6d6;
+  --panel-2: #dedede;
+  --line: #b3b3b3;
+  --fg: #333333;     /* gris 80% */
+  --muted: #555555;
+  --accent: #faff00;
+  --accent-ink: #111111; /* el amarillo no se lee como texto sobre gris claro */
+  --on-accent: #0b0b0a;
+  --display: "Fraunces", "Iowan Old Style", "Georgia", serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 18px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+/* fondo: manchas suaves de gris (el actual) y un gris más claro, fijas detrás de todo */
+body::before {
+  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 22% 18%, #f4f4f4 0%, rgba(244,244,244,0) 100%),
+    radial-gradient(30% 26% at 88% 8%, #f6f6f6 0%, rgba(246,246,246,0) 100%),
+    radial-gradient(34% 30% at 70% 46%, #ececec 0%, rgba(236,236,236,0) 100%),
+    radial-gradient(36% 28% at 40% 84%, #f3f3f3 0%, rgba(243,243,243,0) 100%),
+    radial-gradient(30% 34% at 12% 60%, #acacac 0%, rgba(172,172,172,0) 100%),
+    radial-gradient(34% 26% at 92% 92%, #b0b0b0 0%, rgba(176,176,176,0) 100%),
+    radial-gradient(28% 22% at 55% 12%, #b4b4b4 0%, rgba(180,180,180,0) 100%),
+    var(--bg);
+  filter: blur(40px);
+}
+img { max-width: 100%; display: block; }
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+section { padding-block: clamp(56px, 9vw, 112px); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 6.2vw, 4.6rem); line-height: 0.96; }
+h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--accent-ink); background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%); padding-inline: 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+h2 em.sin-fondo { background: none; padding-inline: 0; }
+#titulo .sub { display: block; font-size: 0.5em; line-height: 1.15; margin-top: 0.05em; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.02; }
+h3 { font-size: 1.3rem; line-height: 1.12; }
+p { margin: 0; }
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 60ch; }
+.eyebrow {
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: var(--accent-ink);
+}
+.section-head { display: grid; gap: 14px; margin-bottom: clamp(28px, 5vw, 48px); max-width: 760px; }
+.muted { color: var(--muted); }
+.hl { background: var(--accent); color: var(--on-accent); padding: 0.05em 0.3em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- portada ---------- */
+.top { display: flex; justify-content: center; padding-block: 10px 0; margin-bottom: -18px; }
+footer .end img { filter: invert(1); }
+/* logo refu* en gris con el destello amarillo detrás */
+.brand { position: relative; display: grid; place-items: center; width: 132px; aspect-ratio: 1; }
+.brand svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: girar 90s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .brand svg { animation: none; } }
+.brand img { position: relative; width: 108px; height: auto; filter: invert(0.5); }
+.hero { padding-block: 0 40px; display: grid; gap: 28px; }
+/* slider de fotos */
+.slider { display: grid; gap: 14px; }
+.slides { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: #000; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22); touch-action: pan-y; }
+.slides:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.4s ease; }
+.slide.on { opacity: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+.slider-nav { display: flex; align-items: center; gap: 12px; }
+.dots { display: flex; gap: 8px; }
+.dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.25); cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--accent-ink); }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+.hero-text { display: grid; gap: 18px; max-width: 880px; }
+.stage {
+  position: relative; border-radius: var(--radius); overflow: hidden; background: #000;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+.stage canvas { display: block; width: 100%; height: auto; }
+.reproductor { display: grid; gap: 28px; }
+.stage-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--fg); background: var(--panel-2);
+  border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer;
+}
+.chip:hover { background: #e8e8e8; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.chip:focus-visible, button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.caption { font-size: 0.88rem; color: var(--muted); }
+
+/* ---------- pasos ---------- */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.step { display: grid; gap: 14px; align-content: start; }
+.step-num {
+  font-family: var(--display); font-style: italic; font-weight: 700; font-size: 1.1rem; color: var(--accent-ink);
+}
+.step p { color: var(--muted); font-size: 0.96rem; }
+/* número, título y texto del paso juntos */
+.step-num { font-style: normal; font-weight: 400; font-size: 1.3rem; color: var(--fg); line-height: 1; margin-bottom: -12px; }
+.step h3 { line-height: 1.1; }
+.step h3 + p { margin-top: -6px; }
+.device {
+  aspect-ratio: 9 / 18.5; width: 100%; max-width: 250px; margin-inline: auto; border-radius: 34px;
+  background: #000; color: #eee; border: 9px solid #222220; box-shadow: 0 18px 50px rgba(0,0,0,.3), inset 0 0 0 1px #3a3a35;
+  overflow: hidden; display: flex; flex-direction: column; position: relative;
+}
+.device .app-logo { height: 42px; display: grid; place-items: center; flex: none; }
+.device .app-logo img { height: 20px; width: auto; }
+.screen-pad { padding: 0 10px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+.shot { position: relative; flex: 1; min-height: 0; border-radius: 10px; overflow: hidden; background: #111; }
+.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+.mini-chips { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+.mini-chips span {
+  font-size: 9.5px; font-weight: 600; padding: 4px 8px; border-radius: 99px; background: #1c1c1a; color: #ddd; transition: background .3s, color .3s;
+}
+.mini-chips span.on { background: var(--accent); color: var(--on-accent); }
+.shutter-row { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.shutter-row i { width: 26px; height: 26px; border-radius: 50%; background: #1c1c1a; display: block; }
+.shutter-row b { width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 3px solid #000; box-shadow: 0 0 0 2px #fff; display: block; }
+.field { font-size: 11px; background: #1c1c1a; border: 1px solid #2c2c28; border-radius: 8px; padding: 8px 10px; color: #eee; }
+.hint { font-size: 9.5px; line-height: 1.35; color: #9a988e; text-align: center; }
+.hint strong { color: #fff; }
+.cta-wrap { display: flex; justify-content: center; }
+.cta { position: relative; display: grid; place-items: center; width: clamp(220px, 28vw, 300px); aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: #777; text-decoration: none; transition: transform .3s ease; }
+.cta svg { position: absolute; inset: 18%; width: 64%; height: 64%; animation: girar 60s linear infinite; }
+.cta span { position: relative; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: .95; text-align: center; letter-spacing: -.01em; }
+.cta:hover { transform: scale(1.04); }
+.cta:hover svg { animation-duration: 12s; }
+.cta:focus-visible { outline: 3px solid var(--fg); outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .cta svg { animation: none; } }
+.btn-y { font-size: 11px; font-weight: 700; background: var(--accent); color: var(--on-accent); text-align: center; border-radius: 99px; padding: 9px; }
+.qr-card {
+  aspect-ratio: 9 / 18.5; width: 100%; max-width: 250px; margin-inline: auto; border-radius: 26px; background: #f4f3ee; color: #111;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 22px; text-align: center;
+  box-shadow: 0 18px 50px rgba(0,0,0,.25);
+}
+.qr-card img { width: 78%; image-rendering: pixelated; }
+.qr-card .qr-logo { filter: invert(1); width: 44%; }
+.step .qr-card p { color: #111; }
+.qr-card p { font-family: var(--display); font-style: italic; font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
+.qr-card small { font-size: 0.72rem; color: #555; }
+.sent { display: grid; place-items: center; gap: 10px; text-align: center; padding: 6px 4px 14px; }
+.sent img { width: 82%; border-radius: 8px; }
+.sent strong { font-size: 15px; }
+.sent span { font-size: 10.5px; color: #aaa; }
+
+/* ---------- renders ---------- */
+.renders { display: grid; gap: clamp(28px, 4vw, 44px); }
+.render-row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: center; }
+.render-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+.render-row.flip .stage { order: 2; }
+@media (max-width: 820px) { .render-row, .render-row.flip { grid-template-columns: minmax(0, 1fr); } .render-row.flip .stage { order: 0; } }
+.render-text { display: grid; gap: 10px; }
+.tag { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
+
+/* ---------- para qué eventos ---------- */
+.events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 720px) { .events { grid-template-columns: minmax(0, 1fr); } }
+.event { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: #111; }
+.event img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.event div { position: absolute; inset: auto 0 0; padding: 70px 18px 18px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.78) 45%, rgba(0,0,0,.92)); display: grid; gap: 4px; }
+.event h3 { color: #fff; }
+.event p { font-size: 0.92rem; color: #dad8cf; }
+@media (max-width: 720px) { .event { aspect-ratio: 16 / 10; } }
+
+/* ---------- filtros ---------- */
+.filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.filter { display: grid; gap: 10px; align-content: start; }
+.filter img { border-radius: 12px; aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
+.filter h3 { font-size: 1.15rem; }
+.filter p { font-size: 0.92rem; color: var(--muted); }
+.note {
+  margin-top: 28px; padding: 12px 18px; border-radius: 14px; background: var(--accent); color: var(--on-accent);
+  width: fit-content; max-width: 100%;
+}
+.note .muted { color: var(--on-accent); }
+.note strong { color: var(--accent-ink); font-weight: 700; }
+
+/* ---------- modos ---------- */
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 760px) { .modes { grid-template-columns: minmax(0, 1fr); } }
+.mode { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: grid; }
+.mode canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; touch-action: none; cursor: grab; }
+.mode div { padding: 16px 18px 18px; display: grid; gap: 6px; }
+.mode p { font-size: 0.94rem; color: var(--muted); }
+.try { font-size: 0.8rem; font-weight: 600; color: var(--accent-ink); }
+
+/* ---------- funciones ---------- */
+.features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+@media (max-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .features { grid-template-columns: minmax(0, 1fr); } }
+.feature { background: var(--bg); padding: 22px 22px 24px; display: grid; gap: 8px; align-content: start; }
+.feature h3 { font-family: var(--body); font-size: 1.02rem; font-weight: 400; letter-spacing: 0; }
+.feature p { font-size: 0.93rem; color: var(--muted); }
+.feature.destacada { background: var(--accent); color: var(--on-accent); }
+.feature.destacada p { color: var(--on-accent); }
+.custom {
+  margin-top: 22px; border-radius: var(--radius); padding: clamp(22px, 4vw, 36px); background: var(--accent); color: var(--on-accent);
+  display: grid; gap: 10px;
+}
+.custom h3 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.custom p { max-width: 70ch; }
+
+/* ---------- privacidad ---------- */
+.privacy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+@media (max-width: 720px) { .privacy { grid-template-columns: minmax(0, 1fr); } }
+.priv { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
+.priv svg { width: 26px; height: 26px; color: var(--accent-ink); }
+.priv h3 { font-family: var(--body); font-size: 1.02rem; font-weight: 400; letter-spacing: 0; margin-bottom: 4px; }
+.priv p { font-size: 0.94rem; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding-block: 36px 48px; display: grid; gap: 16px; }
+footer .end { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+footer .end img { height: 26px; width: auto; }
+footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-width: 90ch; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot img { transition: none; } }
+</style>
+
+<header class="wrap top">
+  <div class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="var(--accent)" stroke-width="2.2"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></g></svg>
+    <img src="assets/logo-refu.png" alt="refu*" width="1029" height="381">
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="titulo">
+    <div class="hero-text">
+      <h1 id="titulo">galería*<span class="sub"><em>álbum de fotos colaborativo</em></span></h1>
+      <p class="lead">Con refu cam, cada móvil es un fotomatón. Los invitados escanean un QR, se hacen una foto con un filtro y, en unos segundos, aparece en la pantalla o en la proyección del evento.</p>
+    </div>
+    <div class="slider" role="region" aria-roledescription="carrusel" aria-label="Ejemplos de refu cam">
+      <div class="slides" id="slides" tabindex="0">
+        <figure class="slide on"><img src="assets/slide-01.jpg" alt="Pantalla en una fachada con un mosaico de fotos de invitados" width="1600" height="902"></figure>
+        <figure class="slide"><img src="assets/slide-02.jpg" alt="Pantalla gigante en un vestíbulo con fotos que vuelan" width="1600" height="900" loading="lazy"></figure>
+        <figure class="slide"><img src="assets/slide-03.jpg" alt="Una persona fotografía con su móvil una pantalla con fotos de invitados" width="1254" height="1254" loading="lazy" style="object-position: 50% 40%"></figure>
+      </div>
+      <div class="slider-nav">
+        <button class="chip" id="slide-prev" aria-label="Foto anterior">←</button>
+        <div class="dots" id="slide-dots"></div>
+        <button class="chip" id="slide-next" aria-label="Foto siguiente">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="como">
+    <div class="section-head">
+      <h2 id="como">un QR <em class="sin-fondo">y listo!</em></h2>
+      <p class="lead"><span class="hl">Sin apps, sin registros</span>, funciona en cualquier móvil (iPhone y Android) y también en un ordenador con webcam!</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="qr-card" aria-hidden="true">
+          <img class="qr-logo" src="assets/logo-refu.png" alt="">
+          <p>Hazte una foto y sal en la pantalla</p>
+          <img src="assets/qr.png" alt="">
+          <small>Escanea con la cámara del móvil</small>
+        </div>
+        <span class="step-num">1</span>
+        <h3>Escanea el QR</h3>
+        <p>En las mesas, en la entrada o en la propia pantalla. Lleva a una dirección con el nombre del evento, por ejemplo <em>refu-cam.vercel.app/boda-ana-y-leo</em>.</p>
+      </div>
+      <div class="step">
+        <div class="device" aria-hidden="true">
+          <div class="app-logo"><img src="assets/logo-refu.png" alt=""></div>
+          <div class="screen-pad">
+            <div class="shot" id="phone-shot">
+              <img src="assets/movil-amarillo.jpg" alt="" data-f="0">
+              <img src="assets/movil-cine.jpg" alt="" data-f="1" style="opacity:0">
+              <img src="assets/movil-invertir.jpg" alt="" data-f="2" style="opacity:0">
+              <img src="assets/movil-natural.jpg" alt="" data-f="3" style="opacity:0">
+            </div>
+            <div class="mini-chips" id="phone-chips"><span class="on">Amarillo</span><span>Cine</span><span>Invertir</span><span>Natural</span></div>
+            <div class="mini-chips"><span class="on">Cámara</span><span>4:3</span><span>16:9</span><span>9:16</span><span>1:1</span></div>
+            <div class="shutter-row"><i></i><b></b><i></i></div>
+          </div>
+        </div>
+        <span class="step-num">2</span>
+        <h3>Customiza tu foto</h3>
+        <p>Ven el filtro en directo antes de disparar. Pueden elegir el formato, usar el temporizador o subir una foto de su galería.</p>
+      </div>
+      <div class="step">
+        <div class="device" aria-hidden="true">
+          <div class="app-logo"><img src="assets/logo-refu.png" alt=""></div>
+          <div class="screen-pad">
+            <div class="shot"><img src="assets/movil-cine.jpg" alt=""></div>
+            <div class="mini-chips"><span>Amarillo</span><span class="on">Cine</span><span>Invertir</span></div>
+            <div class="field">Lucía</div>
+            <div class="field">lucia@correo.com</div>
+            <div class="hint">Los dos son <strong>opcionales</strong>. Si dejas tu email participas en el sorteo.</div>
+            <div class="btn-y">Enviar a la pantalla</div>
+          </div>
+        </div>
+        <span class="step-num">3</span>
+        <h3>Agrega tus datos</h3>
+        <p>Es opcional. Quien deja su email entra en el sorteo del evento. El nombre puede salir junto a la foto.</p>
+      </div>
+      <div class="step">
+        <div class="device" aria-hidden="true">
+          <div class="app-logo"><img src="assets/logo-refu.png" alt=""></div>
+          <div class="screen-pad">
+            <div class="sent">
+              <img src="assets/movil-cine.jpg" alt="">
+              <strong>¡Foto enviada!</strong>
+              <span>Aparecerá en la pantalla en unos segundos.</span>
+              <span>Ya participas en el sorteo. ¡Suerte!</span>
+            </div>
+            <div class="btn-y">Hacer otra</div>
+          </div>
+        </div>
+        <span class="step-num">4</span>
+        <h3>Súmate al álbum</h3>
+        <p>La foto entra en la pantalla al momento, delante de las demás. Si se quiere, lleva el logo del evento dentro.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap cta-wrap">
+    <a class="cta" href="https://refu-cam.vercel.app/refu" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><line x1="50" y1="50" x2="100.0" y2="50.0"/><line x1="50" y1="50" x2="85.4" y2="85.4"/><line x1="50" y1="50" x2="50.0" y2="100.0"/><line x1="50" y1="50" x2="14.6" y2="85.4"/><line x1="50" y1="50" x2="0.0" y2="50.0"/><line x1="50" y1="50" x2="14.6" y2="14.6"/><line x1="50" y1="50" x2="50.0" y2="0.0"/><line x1="50" y1="50" x2="85.4" y2="14.6"/></svg><span>prueba la<br>cámara en<br>acción!</span></a>
+  </div>
+
+  <section class="wrap" aria-labelledby="reproduccion">
+    <div class="section-head">
+      <h2 id="reproduccion">modos de reproducción</h2>
+      <p class="lead">Un mismo contenido, varias formas de mostrarlo!</p>
+    </div>
+    <div class="reproductor">
+    <div class="stage" id="hero-stage">
+      <canvas id="hero" data-mode="fly" width="1600" height="900" role="img" aria-label="Pantalla donde aparecen las fotos de los invitados"></canvas>
+    </div>
+    <div class="stage-bar">
+      <div class="chips" role="group" aria-label="Modo de la pantalla">
+        <button class="chip" data-mode="fly" aria-pressed="true">Vuelo</button>
+        <button class="chip" data-mode="fall" aria-pressed="false">Cayendo</button>
+        <button class="chip" data-mode="mosaic" aria-pressed="false">Mosaico</button>
+        <button class="chip" data-mode="single" aria-pressed="false">Una a una</button>
+      </div>
+      <span class="caption">Cambia el modo de la pantalla. En Vuelo y Cayendo puedes coger una foto y lanzarla.</span>
+    </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="eventos">
+    <div class="section-head">
+      <h2 id="eventos">Una pantalla que <em>cambia en tiempo real</em></h2>
+      <p class="lead">La pantalla se convierte en el álbum en directo de la noche y la gente se acerca a buscarse. Sirve una pared LED, un proyector o una tele grande.</p>
+    </div>
+    <div class="renders">
+      <div class="render-row">
+        <div class="stage"><canvas class="scene" data-scene="empresa-escenario" width="1600" height="1143" role="img" aria-label="Evento de empresa: pantalla grande con un mosaico de fotos de los asistentes"></canvas></div>
+        <div class="render-text">
+          <span class="tag">cena de empresa · mosaico</span>
+          <h3>la sala entera en una pantalla</h3>
+          <p class="muted">En una cena de fin de año o en una convención, el mosaico va cambiando las fotos poco a poco y las nuevas entran primero. Entre ponencia y ponencia, la pantalla es de los invitados.</p>
+        </div>
+      </div>
+      <div class="render-row flip">
+        <div class="stage"><canvas class="scene" data-scene="cumple-pantalla" width="1600" height="1067" role="img" aria-label="Fiesta en casa: pantalla al aire libre junto a la piscina con fotos cayendo como polaroids"></canvas></div>
+        <div class="render-text">
+          <span class="tag">cumpleaños en casa · cayendo</span>
+          <h3>también con una tele o un proyector</h3>
+          <p class="muted">No hace falta un gran escenario: una pantalla en el jardín o un proyector en la pared bastan. Las fotos caen como polaroids y en una pantalla táctil se pueden coger y lanzar.</p>
+        </div>
+      </div>
+      <div class="render-row">
+        <div class="stage"><canvas class="scene" data-scene="empresa-publico" width="1600" height="1067" role="img" aria-label="Congreso con una pantalla LED panorámica donde vuelan fotos de los asistentes"></canvas></div>
+        <div class="render-text">
+          <span class="tag">congreso o lanzamiento · vuelo</span>
+          <h3>pantallas panorámicas</h3>
+          <p class="muted">El modo Vuelo se adapta a cualquier forma de pantalla: las fotos vienen desde el fondo hacia el público y, de vez en cuando, pasa volando el logo de la marca.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="para">
+    <div class="section-head">
+      <h2 id="para">múltiples usos*</h2>
+      <p class="lead">Lo pensamos para eventos, campañas publicitarias, festejos, exposiciones, festivales y espacios culturales, pero el juego queda abierto a tu creatividad.</p>
+    </div>
+    <div class="events">
+      <div class="event"><img src="assets/escena-boda-novia.jpg" alt="Invitados de una boda levantando a la novia" loading="lazy"><div><h3>bodas</h3><p>Las fotos de los invitados, en directo y en el álbum de los novios al día siguiente.</p></div></div>
+      <div class="event"><img src="assets/escena-boda-luces.jpg" alt="Amigos bailando bajo guirnaldas de luces" loading="lazy"><div><h3>cumpleaños y fiestas</h3><p>Una pantalla con las fotos de la noche y un sorteo para animar a participar.</p></div></div>
+      <div class="event"><img src="assets/escena-fiesta-baile.jpg" alt="Gente bailando en una gala con luz morada" loading="lazy"><div><h3>cenas de empresa</h3><p>El logo de la empresa dentro de las fotos o solo en la pantalla. El álbum, para el equipo.</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="filtros">
+    <div class="section-head">
+      <h2 id="filtros">cada foto, <em>con su propio estilo!</em></h2>
+      <p class="lead">Al sacar una foto, los usuarios pueden elegir si la suben Natural, o con algún efecto gráfico.</p>
+    </div>
+    <div class="filters">
+      <div class="filter"><img src="assets/filtro-natural.jpg" alt="Selfie de grupo sin filtro" loading="lazy"><h3>natural</h3><p>La foto tal cual, sin ningún efecto.</p></div>
+      <div class="filter"><img src="assets/filtro-amarillo.jpg" alt="Selfie de grupo con el filtro Amarillo" loading="lazy"><h3>amarillo refu*</h3><p>Blanco y negro claro con las luces en amarillo. La firma de refu*.</p></div>
+      <div class="filter"><img src="assets/filtro-invertir.jpg" alt="Selfie de grupo con el filtro Invertir" loading="lazy"><h3>invertir</h3><p>En negativo, para fotos que no se parecen a ninguna otra.</p></div>
+      <div class="filter"><img src="assets/filtro-cine.jpg" alt="Selfie de grupo con el filtro Cine" loading="lazy"><h3>cine</h3><p>Contraste, grano fino y color de foto profesional.</p></div>
+    </div>
+    <div class="note"><span class="muted">*Los filtros pueden customizarse según el estilo y gráfica de cada evento o marca.</span></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="modos">
+    <div class="section-head">
+      <h2 id="modos">cuatro formas de <em>mostrar las fotos.</em></h2>
+      <p class="lead">El modo y la velocidad se cambian en directo, durante el evento. Prueba a coger una foto y lanzarla en los modos Vuelo y Cayendo.</p>
+    </div>
+    <div class="modes">
+      <div class="mode"><canvas class="mini" data-mode="fly" width="960" height="540" aria-label="Modo Vuelo"></canvas><div><h3>vuelo</h3><p>Las fotos vienen desde el fondo hacia la cámara, repartidas por toda la pantalla. Cada cierto número de fotos pasa el logo.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
+      <div class="mode"><canvas class="mini" data-mode="fall" width="960" height="540" aria-label="Modo Cayendo"></canvas><div><h3>cayendo</h3><p>Polaroids que caen en tres planos de profundidad. En una pantalla táctil, la gente las coge y las lanza.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
+      <div class="mode"><canvas class="mini" data-mode="mosaic" width="960" height="540" aria-label="Modo Mosaico"></canvas><div><h3>mosaico</h3><p>Muchas fotos a la vez. Una casilla cambia cada pocos segundos, sin repetir ninguna.</p></div></div>
+      <div class="mode"><canvas class="mini" data-mode="single" width="960" height="540" aria-label="Modo Una a una"></canvas><div><h3>una a una</h3><p>Cada foto a pantalla completa, con un fundido suave y el nombre de quien la hizo.</p></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="funciones">
+    <div class="section-head">
+      <h2 id="funciones">herramientas <em>de marketing!</em></h2>
+      <p class="lead">Nosotros nos ocupamos de la parte técnica. Esto es lo que tiene el sistema hoy:</p>
+    </div>
+    <div class="features">
+      <div class="feature"><h3>tu logo, dentro o fuera</h3><p>El logo del cliente puede ir dentro de cada foto, en la esquina que elijas, o quedarse fuera: en la web de los invitados y volando por la pantalla, con las fotos limpias.</p></div>
+      <div class="feature"><h3>dirección y QR propios</h3><p>Cada evento tiene su dirección con su nombre y su QR, listo para imprimir.</p></div>
+      <div class="feature"><h3>moderación en directo</h3><p>Cualquier foto se puede ocultar al instante desde un panel privado. Desaparece de la pantalla en segundos.</p></div>
+      <div class="feature"><h3>las nuevas, primero</h3><p>Cuando llega una foto, pasa delante. Después la pantalla sigue repasando todas.</p></div>
+      <div class="feature"><h3>cinco formatos</h3><p>El de la cámara, 4:3, 16:9, vertical 9:16 o cuadrado. También se puede subir una foto de la galería.</p></div>
+      <div class="feature"><h3>ajustes en directo</h3><p>Modo, velocidad, nombres sí o no y frecuencia del logo, sin parar la pantalla.</p></div>
+      <div class="feature"><h3>base de datos</h3><p>Al terminar, entregamos una base de datos con los emails de las personas que participan.</p></div>
+      <div class="feature destacada"><h3>¿quieres algo que no está en la lista?</h3><p>refu cam es desarrollo propio, así que se puede adaptar: filtros nuevos, otros modos de pantalla, dinámicas para el público o salidas especiales, como proyecciones de mapping o más interacción.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="privacidad">
+    <div class="section-head">
+      <h2 id="privacidad">permisos y privacidad</h2>
+    </div>
+    <div class="privacy">
+      <div class="priv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div><h3>consentimiento antes de la cámara</h3><p>Antes de abrir la cámara, cada invitado acepta que su foto salga en la pantalla y en el álbum. Solo se pregunta una vez.</p></div>
+      </div>
+      <div class="priv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <div><h3>email opcional, solo para el sorteo</h3><p>Nunca aparece en la pantalla ni en el álbum. Solo lo ve la organización.</p></div>
+      </div>
+      <div class="priv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+        <div><h3>ninguna foto fuera de lugar</h3><p>Las fotos se pueden ocultar o borrar en cualquier momento, y si un invitado lo pide, se retira la suya.</p></div>
+      </div>
+      <div class="priv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+        <div><h3>álbum para el cliente</h3><p>Al terminar, el cliente recibe un enlace privado a su álbum para ver las fotos y descargarlas todas de una vez.</p></div>
+      </div>
+      <div class="priv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>
+        <div><h3>borrado cuando tú digas</h3><p>Las fotos se guardan hasta que el cliente tiene su álbum. Después se pueden borrar todas de una vez.</p></div>
+      </div>
+      <div class="priv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <div><h3>sin cuentas ni apps</h3><p>Los invitados no se registran ni instalan nada. No se pide ningún dato aparte de la foto y, si quieren, nombre y email.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="end"><img src="assets/logo-refu.png" alt="refu*" width="1029" height="381"><span class="muted">refu cam · fotos en directo para eventos</span></div>
+  <small>Los renders son simulaciones. Fotos de ejemplo de Unsplash (licencia Unsplash): Teemu Paananen, Carlos Gil, AWOL Vision, David Santoyo, Pedro Pulido, Samuel Cruz, Artur Opala, Vitaly Gariev, Orlando Dominguez, Kate Kozyrka, Igor Rodrigues, Gabriel Ogulu, Josias Garibay y Nolan Manning.</small>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PHOTOS = ["assets/foto-01.jpg", "assets/foto-02.jpg", "assets/foto-03.jpg", "assets/foto-07.jpg", "assets/foto-09.jpg", "assets/foto-10.jpg", "assets/foto-11.jpg", "assets/foto-12.jpg", "assets/foto-13.jpg", "assets/foto-17.jpg"];
+  const NAMES = ["Marta", "Dani", "Sofía", "Leo", "Inés", "Carlos", "Ana", "Bruno", "Nora", "Pablo", "Lucía", "Vera"];
+
+  const cache = new Map();
+  const load = (src) => {
+    if (!cache.has(src)) cache.set(src, new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }));
+    return cache.get(src);
+  };
+  let pics = [];
+  let logo = null;
+
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath();
+    if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h);
+  }
+  function cover(c, img, x, y, w, h) {
+    const s = Math.max(w / img.width, h / img.height);
+    const sw = w / s, sh = h / s;
+    c.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
+  }
+
+  // ---------- player: los mismos modos que la app, dibujados en un canvas ----------
+  class Player {
+    constructor(mode, size = 1) { this.size = size; this.mode = mode; this.t = 0; this.items = []; this.k = 0; this.acc = 0; this.held = null; this.w = 1; this.h = 1; this.idx = Math.floor(Math.random() * PHOTOS.length); }
+    next() { this.idx = (this.idx + 1) % pics.length; return { img: pics[this.idx], name: NAMES[this.idx % NAMES.length] }; }
+    resize(w, h) { this.w = w; this.h = h; }
+    setMode(m) { this.mode = m; this.items = []; this.acc = 0; this.t = 0; this.held = null; }
+    step(dt) {
+      if (!pics.length) return;
+      this.t += dt;
+      this["step_" + this.mode](dt);
+    }
+    draw(c) {
+      c.fillStyle = "#000"; c.fillRect(0, 0, this.w, this.h);
+      if (!pics.length) return;
+      this["draw_" + this.mode](c);
+    }
+
+    // Vuelo
+    step_fly(dt) {
+      const FAR = 4200, NEAR = 220, TRAVEL = 11, N = 20;
+      if (!this.items.length) for (let i = 0; i < N; i++) this.spawnFly(NEAR + 300 + Math.random() * (FAR - NEAR - 300));
+      this.acc += dt;
+      if (this.acc > TRAVEL / N) { this.acc = 0; this.spawnFly(FAR); }
+      const v = (FAR - NEAR) / TRAVEL;
+      for (const it of this.items) {
+        if (it === this.held) continue;
+        if (it.thrown) { it.x += it.vx * dt; it.y += it.vy * dt; it.vx *= 1 - 0.3 * dt; it.vy *= 1 - 0.3 * dt; it.rot += it.vr * dt; }
+        else it.rot *= 1 - Math.min(1, dt * 2);
+        it.z -= v * dt;
+      }
+      this.items = this.items.filter((it) => {
+        if (it === this.held) return true;
+        if (it.z <= NEAR) return false;
+        if (it.thrown) { const p = this.proj(it); return p.x < this.w + 60 && p.x + p.w > -60 && p.y < this.h + 60 && p.y + p.h > -60; }
+        return true;
+      });
+    }
+    spawnFly(z) {
+      const halfW = (this.w / 2) * 1000 / this.h, halfH = 500;
+      this.k++;
+      const isLogo = logo && this.k % 11 === 0;
+      let x, y;
+      do { x = (Math.random() * 2 - 1) * halfW * 2.3; y = (Math.random() * 2 - 1) * halfH * 2.1; } while (Math.abs(x) < halfW * 0.4 && Math.abs(y) < halfH * 0.45);
+      if (isLogo) { const w = 480 * this.size, h = w * logo.height / logo.width; this.items.push({ logo: true, x: x - w / 2, y: y - h / 2, z, w, h, rot: 0 }); return; }
+      const p = this.next();
+      const w = (300 + Math.random() * 200) * this.size, h = w * Math.min(1.6, p.img.height / p.img.width);
+      this.items.push({ ...p, x: x - w / 2, y: y - h / 2, z, w, h, rot: 0 });
+    }
+    proj(it) {
+      const u = this.h / 1000, s = 1100 / it.z;
+      return { x: this.w / 2 + it.x * u * s, y: this.h / 2 + it.y * u * s, w: it.w * u * s, h: it.h * u * s, s };
+    }
+    draw_fly(c) {
+      const FAR = 4200;
+      const list = [...this.items].sort((a, b) => (a === this.held) - (b === this.held) || b.z - a.z);
+      for (const it of list) {
+        const p = this.proj(it);
+        const fade = Math.min(1, (FAR - it.z) / (FAR * 0.2), (it.z - 220) / 500);
+        c.save();
+        c.globalAlpha = it === this.held ? 1 : Math.max(0, fade) * (it.z > 2900 ? 1 - (it.z - 2900) / 1300 * 0.3 : 1);
+        c.translate(p.x + p.w / 2, p.y + p.h / 2); c.rotate(it.rot * Math.PI / 180); c.translate(-p.w / 2, -p.h / 2);
+        if (it.logo) c.drawImage(logo, 0, 0, p.w, p.h);
+        else {
+          c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 18 * p.s; c.shadowOffsetY = 8 * p.s;
+          roundRect(c, 0, 0, p.w, p.h, 10 * p.s); c.fillStyle = "#111"; c.fill();
+          c.shadowColor = "transparent"; c.clip(); cover(c, it.img, 0, 0, p.w, p.h);
+        }
+        c.restore();
+      }
+    }
+
+    // Cayendo
+    step_fall(dt) {
+      this.acc -= dt;
+      if (this.acc <= 0 || !this.items.length) {
+        this.acc = 1.4;
+        const layer = Math.floor(Math.random() * 3);
+        const L = [[0.17, 26], [0.24, 18], [0.32, 12.5]][layer];
+        const p = this.next();
+        const w = this.h * L[0] * this.size * (0.9 + Math.random() * 0.2);
+        const h = w * 0.92 * Math.min(1.25, p.img.height / p.img.width) + w * 0.2;
+        this.items.push({ ...p, layer, w, h, x: Math.random() * (this.w - w), y: -h - 10, vx: (Math.random() - 0.5) * 20, vy: (this.h + h) / L[1], fallV: (this.h + h) / L[1], rot: (Math.random() - 0.5) * 20, vr: (Math.random() - 0.5) * 6 });
+        if (!this.items.some((i) => i.y > 0) && this.t < 0.1) for (let k = 0; k < 7; k++) { const q = this.next(); const lw = this.h * [0.17, 0.24, 0.32][k % 3] * this.size; const lh = lw * 0.92 * Math.min(1.25, q.img.height / q.img.width) + lw * 0.2; this.items.push({ ...q, layer: k % 3, w: lw, h: lh, x: Math.random() * (this.w - lw), y: Math.random() * this.h * 0.9 - lh / 2, vx: 0, vy: 0, fallV: (this.h + lh) / [26, 18, 12.5][k % 3], rot: (Math.random() - 0.5) * 20, vr: (Math.random() - 0.5) * 6 }); }
+      }
+      for (const it of this.items) {
+        if (it === this.held) continue;
+        if (it.thrown) { it.vy += 1400 * (this.h / 1000) * dt; it.vx *= 1 - 0.25 * dt; }
+        else { const k = Math.min(1, dt * 3); it.vy += (it.fallV - it.vy) * k; it.vx += (0 - it.vx) * k * 0.5; }
+        it.x += it.vx * dt; it.y += it.vy * dt; it.rot += it.vr * dt;
+      }
+      this.items = this.items.filter((it) => it === this.held || (it.y < this.h + 40 && it.x < this.w + 200 && it.x + it.w > -200));
+    }
+    draw_fall(c) {
+      const list = [...this.items].sort((a, b) => (a === this.held) - (b === this.held) || a.layer - b.layer);
+      for (const it of list) {
+        const pad = it.w * 0.04, ih = it.h - it.w * 0.2;
+        c.save();
+        c.translate(it.x + it.w / 2, it.y + it.h / 2); c.rotate(it.rot * Math.PI / 180); c.translate(-it.w / 2, -it.h / 2);
+        c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = it.w * 0.12; c.shadowOffsetY = it.w * 0.05;
+        c.fillStyle = "#f4f4f0"; c.fillRect(0, 0, it.w, it.h);
+        c.shadowColor = "transparent";
+        cover(c, it.img, pad, pad, it.w - pad * 2, ih);
+        c.fillStyle = "#111"; c.font = `700 ${Math.round(it.w * 0.065)}px Inter, sans-serif`; c.textAlign = "center";
+        c.fillText(it.name, it.w / 2, ih + pad + it.w * 0.11);
+        if (it.layer === 0 && it !== this.held) { c.fillStyle = "rgba(0,0,0,.4)"; c.fillRect(0, 0, it.w, it.h); }
+        c.restore();
+      }
+    }
+
+    // Mosaico
+    step_mosaic(dt) {
+      const ratio = this.w / this.h;
+      const cols = ratio > 3 ? 8 : ratio > 1.9 ? 5 : 4, rows = ratio > 3 ? 2 : 3;
+      if (this.items.length !== cols * rows) { this.cols = cols; this.rows = rows; this.items = Array.from({ length: cols * rows }, () => ({ ...this.next(), prev: null, a: 1 })); }
+      this.acc += dt;
+      if (this.acc > 0.9) { this.acc = 0; const i = Math.floor(Math.random() * this.items.length); const t = this.items[i]; this.items[i] = { ...this.next(), prev: t.img, a: 0 }; }
+      for (const t of this.items) t.a = Math.min(1, t.a + dt / 0.9);
+    }
+    draw_mosaic(c) {
+      const g = Math.max(2, this.w * 0.004), cw = (this.w - g * (this.cols + 1)) / this.cols, ch = (this.h - g * (this.rows + 1)) / this.rows;
+      this.items.forEach((t, i) => {
+        const x = g + (i % this.cols) * (cw + g), y = g + Math.floor(i / this.cols) * (ch + g);
+        if (t.prev && t.a < 1) cover(c, t.prev, x, y, cw, ch);
+        c.globalAlpha = t.a; cover(c, t.img, x, y, cw, ch); c.globalAlpha = 1;
+      });
+    }
+
+    // Una a una
+    step_single(dt) {
+      if (!this.items.length) this.items = [{ ...this.next(), age: 2 }];
+      for (const it of this.items) it.age += dt;
+      const cur = this.items[this.items.length - 1];
+      if (cur.age > 3.2) { this.items = [cur, { ...this.next(), age: 0 }]; }
+    }
+    draw_single(c) {
+      for (const it of this.items) {
+        const a = Math.min(1, it.age / 0.9);
+        c.globalAlpha = a;
+        // fondo: la misma foto, desenfocada (donde el navegador lo permite) y oscurecida
+        c.save(); c.filter = "blur(18px)"; cover(c, it.img, -20, -20, this.w + 40, this.h + 40); c.restore();
+        c.fillStyle = "rgba(0,0,0,.6)"; c.fillRect(0, 0, this.w, this.h);
+        const sc = 1 + Math.min(it.age, 4.1) * 0.012;
+        const s = Math.min(this.w / it.img.width, this.h / it.img.height) * sc;
+        const w = it.img.width * s, h = it.img.height * s;
+        c.drawImage(it.img, (this.w - w) / 2, (this.h - h) / 2, w, h);
+        c.fillStyle = "#fff"; c.font = `700 ${Math.round(this.h * 0.045)}px Inter, sans-serif`; c.textAlign = "left";
+        c.shadowColor = "rgba(0,0,0,.8)"; c.shadowBlur = 12; c.fillText(it.name, this.w * 0.04, this.h * 0.93); c.shadowColor = "transparent";
+        c.globalAlpha = 1;
+      }
+    }
+
+    // coger y lanzar (Vuelo y Cayendo)
+    hit(x, y) {
+      if (this.mode !== "fly" && this.mode !== "fall") return null;
+      const list = this.mode === "fly" ? [...this.items].sort((a, b) => a.z - b.z) : [...this.items].sort((a, b) => b.layer - a.layer);
+      for (const it of list) {
+        const p = this.mode === "fly" ? this.proj(it) : it;
+        if (x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h) return it;
+      }
+      return null;
+    }
+    grab(it) { this.held = it; it.thrown = false; }
+    drag(dx, dy) {
+      const it = this.held; if (!it) return;
+      if (this.mode === "fly") { const k = (this.h / 1000) * (1100 / it.z); it.x += dx / k; it.y += dy / k; }
+      else { it.x += dx; it.y += dy; }
+      it.rot += (Math.max(-25, Math.min(25, dx * 0.6)) - it.rot) * 0.2;
+    }
+    release(vx, vy) {
+      const it = this.held; if (!it) return; this.held = null;
+      if (Math.hypot(vx, vy) > 380) {
+        it.thrown = true;
+        if (this.mode === "fly") { const k = (this.h / 1000) * (1100 / it.z); it.vx = vx / k * 1.6; it.vy = vy / k * 1.6; }
+        else { it.vx = vx; it.vy = vy; }
+        it.vr = vx * 0.35;
+      } else if (this.mode === "fall") { it.vx = vx * 0.3; it.vy = vy * 0.3; }
+    }
+  }
+
+  // ---------- escenas: la foto del evento con el player dentro de su pantalla ----------
+  // rect: la pantalla en la foto (fracciones). fg: recorte de lo que está delante de la pantalla
+  // (personas y manos, sacadas con un modelo de segmentación de personas; bengalas y focos).
+  // quad: esquinas reales de una pantalla en perspectiva (px de la foto); el player se deforma para encajar.
+  // front: zonas de la foto que van por delante de la pantalla (px), p. ej. una maceta.
+  const SCENES = {
+    "empresa-escenario": { rect: [0.2443, 0.3022, 0.7238, 0.7205], fg: "fg-empresa-escenario", mode: "mosaic", size: 1 },
+    "empresa-publico": { rect: [0.2325, 0.3196, 0.8025, 0.5585], fg: "fg-empresa-publico", mode: "fly", size: 1.8 },
+    "cumple-pantalla": {
+      quad: [[836, 276], [1320, 274], [1286, 568], [831, 527]],
+      front: [[[1200, 571], [1210, 563], [1290, 563], [1299, 571], [1299, 625], [1200, 625]]],
+      mode: "fall", size: 1.35,
+    },
+  };
+
+  /** Esquinas de un cuadrado unidad → cuatro esquinas cualesquiera (homografía). */
+  function homography(q) {
+    const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+    const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+    const den = dx1 * dy2 - dx2 * dy1;
+    const g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+    const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+    return (u, v) => { const w = g * u + h * v + 1; return [(a * u + b * v + x0) / w, (d * u + e * v + y0) / w]; };
+  }
+  /** Dibuja un triángulo de `src` en otro triángulo del destino (transformación afín + recorte). */
+  function tri(c, src, s0, s1, s2, d0, d1, d2) {
+    const sx1 = s1[0] - s0[0], sy1 = s1[1] - s0[1], sx2 = s2[0] - s0[0], sy2 = s2[1] - s0[1];
+    const dx1 = d1[0] - d0[0], dy1 = d1[1] - d0[1], dx2 = d2[0] - d0[0], dy2 = d2[1] - d0[1];
+    const det = sx1 * sy2 - sx2 * sy1;
+    const m11 = (dx1 * sy2 - dx2 * sy1) / det, m12 = (dx2 * sx1 - dx1 * sx2) / det;
+    const m21 = (dy1 * sy2 - dy2 * sy1) / det, m22 = (dy2 * sx1 - dy1 * sx2) / det;
+    // triángulo un pelo más grande para que no se vean las costuras
+    const cx = (d0[0] + d1[0] + d2[0]) / 3, cy = (d0[1] + d1[1] + d2[1]) / 3;
+    const grow = (p) => { const vx = p[0] - cx, vy = p[1] - cy, l = Math.hypot(vx, vy) || 1; return [p[0] + vx / l * 0.7, p[1] + vy / l * 0.7]; };
+    const [g0, g1, g2] = [grow(d0), grow(d1), grow(d2)];
+    c.save();
+    c.beginPath(); c.moveTo(g0[0], g0[1]); c.lineTo(g1[0], g1[1]); c.lineTo(g2[0], g2[1]); c.closePath(); c.clip();
+    c.setTransform(m11, m21, m12, m22, d0[0] - m11 * s0[0] - m12 * s0[1], d0[1] - m21 * s0[0] - m22 * s0[1]);
+    c.drawImage(src, 0, 0);
+    c.restore();
+  }
+  function drawQuad(c, src, quad, n = 10) {
+    const H = homography(quad), W = src.width, Ht = src.height;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const u0 = i / n, u1 = (i + 1) / n, v0 = j / n, v1 = (j + 1) / n;
+      const s00 = [u0 * W, v0 * Ht], s10 = [u1 * W, v0 * Ht], s11 = [u1 * W, v1 * Ht], s01 = [u0 * W, v1 * Ht];
+      const d00 = H(u0, v0), d10 = H(u1, v0), d11 = H(u1, v1), d01 = H(u0, v1);
+      tri(c, src, s00, s10, s11, d00, d10, d11);
+      tri(c, src, s00, s11, s01, d00, d11, d01);
+    }
+  }
+
+  async function makeScene(canvas, name, mode) {
+    const cfg = SCENES[name];
+    const [img, fg] = await Promise.all([load(`assets/escena-${name}.jpg`), cfg.fg ? load(`assets/${cfg.fg}.png`) : null]);
+    if (!img) return null;
+    const W = img.width, H = img.height;
+    canvas.width = W; canvas.height = H;
+    const c = canvas.getContext("2d");
+    let r;
+    if (cfg.quad) {
+      const q = cfg.quad, xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+      r = { x: Math.min(...xs), y: Math.min(...ys), w: Math.round((Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) + Math.hypot(q[2][0] - q[3][0], q[2][1] - q[3][1])) / 2), h: Math.round((Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]) + Math.hypot(q[2][0] - q[1][0], q[2][1] - q[1][1])) / 2) };
+    } else {
+      const [a, b, e, f] = cfg.rect;
+      // mismo redondeo que la herramienta que hizo el recorte, para que encaje al píxel
+      r = { x: Math.round(a * W), y: Math.round(b * H), w: Math.round((e - a) * W), h: Math.round((f - b) * H) };
+    }
+    const pc = document.createElement("canvas"); pc.width = r.w; pc.height = r.h;
+    const pctx = pc.getContext("2d");
+    const player = new Player(mode || cfg.mode, cfg.size); player.resize(r.w, r.h);
+    const frame = (dt) => {
+      player.step(dt);
+      player.draw(pctx);
+      c.drawImage(img, 0, 0);
+      if (cfg.quad) drawQuad(c, pc, cfg.quad); else c.drawImage(pc, r.x, r.y);
+      if (fg) c.drawImage(fg, r.x, r.y);
+      for (const poly of cfg.front || []) {
+        c.save(); c.beginPath(); poly.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); c.clip();
+        c.drawImage(img, 0, 0); c.restore();
+      }
+    };
+    // en una pantalla en perspectiva, el puntero se lleva a las coordenadas del player (inversa aproximada)
+    const toPlayer = cfg.quad ? (x, y) => {
+      const Hm = homography(cfg.quad); let best = [0, 0], bd = Infinity;
+      for (let v = 0; v <= 1; v += 0.02) for (let u = 0; u <= 1; u += 0.02) { const [px, py] = Hm(u, v); const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = [u, v]; } }
+      return { x: best[0] * r.w, y: best[1] * r.h };
+    } : null;
+    return { canvas, player, frame, rect: r, toPlayer, scale: () => canvas.getBoundingClientRect().width / W };
+  }
+
+  function makeMini(canvas) {
+    const c = canvas.getContext("2d");
+    const player = new Player(canvas.dataset.mode, canvas.dataset.mode === "fall" ? 1.45 : 1.15); player.resize(canvas.width, canvas.height);
+    return { canvas, player, frame: (dt) => { player.step(dt); player.draw(c); }, rect: { x: 0, y: 0, w: canvas.width, h: canvas.height }, scale: () => canvas.getBoundingClientRect().width / canvas.width };
+  }
+
+  // arrastrar para coger y lanzar
+  function interactive(view) {
+    const cv = view.canvas; let last = null;
+    const toLocal = (e) => {
+      const b = cv.getBoundingClientRect(), s = view.scale(), x = (e.clientX - b.left) / s, y = (e.clientY - b.top) / s;
+      return view.toPlayer ? view.toPlayer(x, y) : { x: x - view.rect.x, y: y - view.rect.y };
+    };
+    cv.addEventListener("pointerdown", (e) => {
+      const p = toLocal(e); const it = view.player.hit(p.x, p.y); if (!it) return;
+      e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
+      view.player.grab(it); last = { x: p.x, y: p.y, t: e.timeStamp, vx: 0, vy: 0 }; cv.style.cursor = "grabbing";
+    });
+    cv.addEventListener("pointermove", (e) => {
+      if (!last) return; const p = toLocal(e); const dt = Math.max(1, e.timeStamp - last.t) / 1000;
+      last.vx = last.vx * 0.6 + (p.x - last.x) / dt * 0.4; last.vy = last.vy * 0.6 + (p.y - last.y) / dt * 0.4;
+      view.player.drag(p.x - last.x, p.y - last.y); last.x = p.x; last.y = p.y; last.t = e.timeStamp;
+    });
+    const up = (e) => { if (!last) return; const still = e.timeStamp - last.t > 90; view.player.release(still ? 0 : last.vx, still ? 0 : last.vy); last = null; cv.style.cursor = ""; };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  }
+
+  // un solo reloj para todo; cada vista solo se anima mientras se ve
+  const views = new Set(); const visible = new WeakMap();
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => visible.set(en.target, en.isIntersecting)), { rootMargin: "120px" });
+  let lastT = performance.now();
+  function tick(t) {
+    const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
+    for (const v of views) if (visible.get(v.canvas)) v.frame(dt);
+    if (!reduce) requestAnimationFrame(tick);
+  }
+  function add(v) {
+    if (!v) return;
+    views.add(v); io.observe(v.canvas);
+    // primer fotograma: ya con fotos en pantalla (también para quien prefiere sin movimiento)
+    for (let i = 0; i < 40; i++) v.frame(0.05);
+  }
+
+  (async () => {
+    pics = (await Promise.all(PHOTOS.map(load))).filter(Boolean);
+    logo = await load("assets/logo-refu.png");
+    const hero = makeMini(document.getElementById("hero"));
+    add(hero);
+    document.querySelectorAll(".chip[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll(".chip[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      hero.player.setMode(btn.dataset.mode);
+      for (let i = 0; i < 40; i++) hero.frame(0.05);
+    }));
+    if (hero) interactive(hero);
+    for (const cv of document.querySelectorAll("canvas.scene")) add(await makeScene(cv, cv.dataset.scene));
+    for (const cv of document.querySelectorAll("canvas.mini")) { const v = makeMini(cv); add(v); interactive(v); }
+    if (!reduce) requestAnimationFrame(tick);
+  })();
+
+  // el móvil del paso 2 va cambiando de filtro
+  const shots = [...document.querySelectorAll("#phone-shot img")], chips = [...document.querySelectorAll("#phone-chips span")];
+  let f = 0;
+  if (!reduce) setInterval(() => {
+    f = (f + 1) % shots.length;
+    shots.forEach((im, i) => (im.style.opacity = i === f ? "1" : "0"));
+    chips.forEach((ch, i) => ch.classList.toggle("on", i === f));
+  }, 1800);
+
+  // slider de fotos de la portada: cambia solo con un fundido; flechas, puntos y deslizar con el dedo
+  const track = document.getElementById("slides");
+  if (track) {
+    const slides = [...track.children], dots = document.getElementById("slide-dots");
+    let cur = 0, paused = false, timer = null;
+    const btns = slides.map((_, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Foto ${i + 1}`); b.addEventListener("click", () => { go(i); restart(); }); dots.append(b); return b; });
+    const go = (i) => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((sl, k) => { sl.classList.toggle("on", k === cur); sl.setAttribute("aria-hidden", String(k !== cur)); });
+      btns.forEach((b, k) => b.setAttribute("aria-current", String(k === cur)));
+    };
+    const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { if (!paused && !document.hidden) go(cur + 1); }, 5000); };
+    document.getElementById("slide-prev").addEventListener("click", () => { go(cur - 1); restart(); });
+    document.getElementById("slide-next").addEventListener("click", () => { go(cur + 1); restart(); });
+    track.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { go(cur - 1); restart(); } if (e.key === "ArrowRight") { go(cur + 1); restart(); } });
+    let x0 = null;
+    track.addEventListener("pointerdown", (e) => (x0 = e.clientX));
+    track.addEventListener("pointerup", (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { go(cur + (e.clientX < x0 ? 1 : -1)); restart(); } x0 = null; });
+    track.parentElement.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
+    track.parentElement.addEventListener("pointerleave", () => (paused = false));
+    go(0); restart();
+  }
+})();
+</script>
