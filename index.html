@@ -46,7 +46,7 @@ h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 0.95; }
 .tool { display: grid; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
 .tool:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,.18); }
 .tool:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-.tool img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111; }
+.tool img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #111; }
 .tool div { padding: 18px 20px 22px; display: grid; gap: 6px; }
 .tool h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1; }
 .tool p { margin: 0; font-size: 0.95rem; color: var(--muted); }
@@ -73,11 +73,11 @@ footer span { color: var(--muted); font-size: 0.85rem; }
 
   <section class="tools" aria-label="Herramientas">
     <a class="tool" href="/galeria/">
-      <img src="/img/preview-galeria.jpg" alt="Pantalla con fotos de invitados y una persona fotografiándola con el móvil" width="1254" height="1254" style="object-position: 50% 45%">
+      <img src="/img/preview-galeria.jpg" alt="Pantalla con fotos de invitados y una persona fotografiándola con el móvil" width="1254" height="1254">
       <div><h2>galería*</h2><p>Álbum de fotos colaborativo: cada móvil es un fotomatón y las fotos salen en la pantalla del evento.</p><span class="go">Abrir galería →</span></div>
     </a>
     <a class="tool" href="/esculturas/">
-      <img src="/img/preview-esculturas.jpg" alt="Móvil que muestra esculturas en realidad aumentada en una plaza" width="1600" height="895" loading="lazy">
+      <img src="/img/preview-esculturas.jpg" alt="Móvil que muestra esculturas en realidad aumentada en una plaza" width="1254" height="1254" loading="lazy">
       <div><h2>esculturas*</h2><p>Próximamente.</p><span class="go">Abrir esculturas →</span></div>
     </a>
   </section>
