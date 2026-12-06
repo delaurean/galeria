@@ -352,30 +352,9 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     <a class="cta" href="https://refu-cam.vercel.app/refu" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><line x1="50" y1="50" x2="100.0" y2="50.0"/><line x1="50" y1="50" x2="85.4" y2="85.4"/><line x1="50" y1="50" x2="50.0" y2="100.0"/><line x1="50" y1="50" x2="14.6" y2="85.4"/><line x1="50" y1="50" x2="0.0" y2="50.0"/><line x1="50" y1="50" x2="14.6" y2="14.6"/><line x1="50" y1="50" x2="50.0" y2="0.0"/><line x1="50" y1="50" x2="85.4" y2="14.6"/></svg><span>prueba la<br>cámara en<br>acción!</span></a>
   </div>
 
-  <section class="wrap" aria-labelledby="reproduccion">
-    <div class="section-head">
-      <h2 id="reproduccion">modos de reproducción</h2>
-      <p class="lead">Un mismo contenido, varias formas de mostrarlo!</p>
-    </div>
-    <div class="reproductor">
-    <div class="stage" id="hero-stage">
-      <canvas id="hero" data-mode="fly" width="1600" height="900" role="img" aria-label="Pantalla donde aparecen las fotos de los invitados"></canvas>
-    </div>
-    <div class="stage-bar">
-      <div class="chips" role="group" aria-label="Modo de la pantalla">
-        <button class="chip" data-mode="fly" aria-pressed="true">Vuelo</button>
-        <button class="chip" data-mode="fall" aria-pressed="false">Cayendo</button>
-        <button class="chip" data-mode="mosaic" aria-pressed="false">Mosaico</button>
-        <button class="chip" data-mode="single" aria-pressed="false">Una a una</button>
-      </div>
-      <span class="caption">Cambia el modo de la pantalla. En Vuelo y Cayendo puedes coger una foto y lanzarla.</span>
-    </div>
-    </div>
-  </section>
-
   <section class="wrap" aria-labelledby="eventos">
     <div class="section-head">
-      <h2 id="eventos">Una pantalla que <em>cambia en tiempo real</em></h2>
+      <h2 id="eventos">¿dónde podemos usarlo?</h2>
       <p class="lead">La pantalla se convierte en el álbum en directo de la noche y la gente se acerca a buscarse. Sirve una pared LED, un proyector o una tele grande.</p>
     </div>
     <div class="renders">
@@ -840,9 +819,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   (async () => {
     pics = (await Promise.all(PHOTOS.map(load))).filter(Boolean);
     logo = await load("assets/logo-refu.png");
-    const hero = makeMini(document.getElementById("hero"));
-    add(hero);
-    document.querySelectorAll(".chip[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
+    const heroCanvas = document.getElementById("hero");
+    const hero = heroCanvas ? makeMini(heroCanvas) : null;
+    if (hero) add(hero);
+    if (hero) document.querySelectorAll(".chip[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
       document.querySelectorAll(".chip[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       hero.player.setMode(btn.dataset.mode);
       for (let i = 0; i < 40; i++) hero.frame(0.05);
