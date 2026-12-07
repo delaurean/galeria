@@ -101,7 +101,7 @@ footer .end img { filter: invert(1); }
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 .stage canvas { display: block; width: 100%; height: auto; }
-#hero-stage { background: #808080; } /* fondo de los players: gris al 50% */
+#hero-stage { background: #4d4d4d; } /* fondo de los players: gris al 70% */
 .reproductor { display: grid; gap: 28px; }
 .stage-bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
@@ -211,7 +211,7 @@ footer .end img { filter: invert(1); }
 .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 760px) { .modes { grid-template-columns: minmax(0, 1fr); } }
 .mode { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: grid; }
-.mode canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #808080; touch-action: none; cursor: grab; }
+.mode canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #4d4d4d; touch-action: none; cursor: grab; }
 .mode div { padding: 16px 18px 18px; display: grid; gap: 6px; }
 .mode p { font-size: 0.94rem; color: var(--muted); }
 .try { font-size: 0.8rem; font-weight: 600; color: var(--accent-ink); }
@@ -798,7 +798,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   function makeMini(canvas) {
     const c = canvas.getContext("2d");
     const player = new Player(canvas.dataset.mode, canvas.dataset.mode === "fall" ? 1.45 : 1.15); player.resize(canvas.width, canvas.height);
-    player.bg = "#808080"; // gris al 50% en los players de la página (no en las pantallas de las fotos)
+    player.bg = "#4d4d4d"; // gris al 70% en los players de la página (no en las pantallas de las fotos)
     return { canvas, player, frame: (dt) => { player.step(dt); player.draw(c); }, rect: { x: 0, y: 0, w: canvas.width, h: canvas.height }, scale: () => canvas.getBoundingClientRect().width / canvas.width };
   }
 
