@@ -101,7 +101,7 @@ footer .end img { filter: invert(1); }
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 .stage canvas { display: block; width: 100%; height: auto; }
-#hero-stage canvas { filter: grayscale(50%); }
+#hero-stage canvas, .mode canvas[data-mode="fly"], .mode canvas[data-mode="fall"], .mode canvas[data-mode="mosaic"] { filter: grayscale(50%); }
 .reproductor { display: grid; gap: 28px; }
 .stage-bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between;
