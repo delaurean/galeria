@@ -101,6 +101,8 @@ footer .end img { filter: invert(1); }
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 .stage canvas { display: block; width: 100%; height: auto; }
+/* el player real de refu cam (evento REFU), metido en la página */
+.player-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #d2d2d2; }
 #hero-stage { background: #4d4d4d; } /* fondo de los players: gris al 70% */
 .reproductor { display: grid; gap: 28px; }
 .stage-bar {
@@ -358,7 +360,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     </div>
     <div class="reproductor">
     <div class="stage" id="hero-stage">
-      <canvas id="hero" data-mode="fly" width="1600" height="900" role="img" aria-label="Pantalla donde aparecen las fotos de los invitados"></canvas>
+      <iframe id="hero" class="player-frame" src="https://galeria.refuclub.com/player?e=refu-abd7&amp;demo=1&amp;mode=fly" title="Player de refu cam con las fotos del evento REFU" allow="fullscreen"></iframe>
     </div>
     <div class="stage-bar">
       <div class="chips" role="group" aria-label="Modo de la pantalla">
@@ -439,10 +441,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       <p class="lead">El modo y la velocidad se cambian en directo, durante el evento. Prueba a coger una foto y lanzarla en los modos Vuelo y Cayendo.</p>
     </div>
     <div class="modes">
-      <div class="mode"><canvas class="mini" data-mode="fly" width="960" height="540" aria-label="Modo Vuelo"></canvas><div><h3>vuelo</h3><p>Las fotos vienen desde el fondo hacia la cámara, repartidas por toda la pantalla. Cada cierto número de fotos pasa el logo.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
-      <div class="mode"><canvas class="mini" data-mode="fall" width="960" height="540" aria-label="Modo Cayendo"></canvas><div><h3>cayendo</h3><p>Polaroids que caen en tres planos de profundidad. En una pantalla táctil, la gente las coge y las lanza.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
-      <div class="mode"><canvas class="mini" data-mode="mosaic" width="960" height="540" aria-label="Modo Mosaico"></canvas><div><h3>mosaico</h3><p>Muchas fotos a la vez. Una casilla cambia cada pocos segundos, sin repetir ninguna.</p></div></div>
-      <div class="mode"><canvas class="mini" data-mode="single" width="960" height="540" aria-label="Modo Una a una"></canvas><div><h3>una a una</h3><p>Cada foto a pantalla completa, con un fundido suave y el nombre de quien la hizo.</p></div></div>
+      <div class="mode"><iframe class="player-frame" src="https://galeria.refuclub.com/player?e=refu-abd7&amp;demo=1&amp;mode=fly" title="Modo Vuelo con las fotos del evento REFU" loading="lazy" allow="fullscreen"></iframe><div><h3>vuelo</h3><p>Las fotos vienen desde el fondo hacia la cámara, repartidas por toda la pantalla. Cada cierto número de fotos pasa el logo.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
+      <div class="mode"><iframe class="player-frame" src="https://galeria.refuclub.com/player?e=refu-abd7&amp;demo=1&amp;mode=fall" title="Modo Cayendo con las fotos del evento REFU" loading="lazy" allow="fullscreen"></iframe><div><h3>cayendo</h3><p>Polaroids que caen en tres planos de profundidad. En una pantalla táctil, la gente las coge y las lanza.</p><span class="try">Arrastra una foto y suéltala con fuerza</span></div></div>
+      <div class="mode"><iframe class="player-frame" src="https://galeria.refuclub.com/player?e=refu-abd7&amp;demo=1&amp;mode=mosaic" title="Modo Mosaico con las fotos del evento REFU" loading="lazy" allow="fullscreen"></iframe><div><h3>mosaico</h3><p>Muchas fotos a la vez. Una casilla cambia cada pocos segundos, sin repetir ninguna.</p></div></div>
+      <div class="mode"><iframe class="player-frame" src="https://galeria.refuclub.com/player?e=refu-abd7&amp;demo=1&amp;mode=single" title="Modo Una a una con las fotos del evento REFU" loading="lazy" allow="fullscreen"></iframe><div><h3>una a una</h3><p>Cada foto a pantalla completa, con un fundido suave y el nombre de quien la hizo.</p></div></div>
     </div>
   </section>
 
@@ -506,6 +508,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PHOTOS = ["assets/foto-01.jpg", "assets/foto-02.jpg", "assets/foto-03.jpg", "assets/foto-07.jpg", "assets/foto-09.jpg", "assets/foto-10.jpg", "assets/foto-11.jpg", "assets/foto-12.jpg", "assets/foto-13.jpg", "assets/foto-17.jpg"];
   const NAMES = ["Marta", "Dani", "Sofía", "Leo", "Inés", "Carlos", "Ana", "Bruno", "Nora", "Pablo", "Lucía", "Vera"];
+  // el player y las escenas usan las fotos del evento REFU de refu cam
+  const PLAYER_ORIGIN = "https://galeria.refuclub.com";
+  const EVENT = "refu-abd7";
+  let names = NAMES;
 
   const cache = new Map();
   const load = (src) => {
@@ -528,7 +534,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   // ---------- player: los mismos modos que la app, dibujados en un canvas ----------
   class Player {
     constructor(mode, size = 1) { this.size = size; this.mode = mode; this.t = 0; this.items = []; this.k = 0; this.acc = 0; this.held = null; this.w = 1; this.h = 1; this.idx = Math.floor(Math.random() * PHOTOS.length); }
-    next() { this.idx = (this.idx + 1) % pics.length; return { img: pics[this.idx], name: NAMES[this.idx % NAMES.length] }; }
+    next() { this.idx = (this.idx + 1) % pics.length; return { img: pics[this.idx], name: names[this.idx % names.length] || "" }; }
     resize(w, h) { this.w = w; this.h = h; }
     setMode(m) { this.mode = m; this.items = []; this.acc = 0; this.t = 0; this.held = null; }
     step(dt) {
@@ -795,34 +801,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     return { canvas, player, frame, rect: r, toPlayer, scale: () => canvas.getBoundingClientRect().width / W };
   }
 
-  function makeMini(canvas) {
-    const c = canvas.getContext("2d");
-    const player = new Player(canvas.dataset.mode, canvas.dataset.mode === "fall" ? 1.45 : 1.15); player.resize(canvas.width, canvas.height);
-    player.bg = "#4d4d4d"; // gris al 70% en los players de la página (no en las pantallas de las fotos)
-    return { canvas, player, frame: (dt) => { player.step(dt); player.draw(c); }, rect: { x: 0, y: 0, w: canvas.width, h: canvas.height }, scale: () => canvas.getBoundingClientRect().width / canvas.width };
-  }
-
-  // arrastrar para coger y lanzar
-  function interactive(view) {
-    const cv = view.canvas; let last = null;
-    const toLocal = (e) => {
-      const b = cv.getBoundingClientRect(), s = view.scale(), x = (e.clientX - b.left) / s, y = (e.clientY - b.top) / s;
-      return view.toPlayer ? view.toPlayer(x, y) : { x: x - view.rect.x, y: y - view.rect.y };
-    };
-    cv.addEventListener("pointerdown", (e) => {
-      const p = toLocal(e); const it = view.player.hit(p.x, p.y); if (!it) return;
-      e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch {}
-      view.player.grab(it); last = { x: p.x, y: p.y, t: e.timeStamp, vx: 0, vy: 0 }; cv.style.cursor = "grabbing";
-    });
-    cv.addEventListener("pointermove", (e) => {
-      if (!last) return; const p = toLocal(e); const dt = Math.max(1, e.timeStamp - last.t) / 1000;
-      last.vx = last.vx * 0.6 + (p.x - last.x) / dt * 0.4; last.vy = last.vy * 0.6 + (p.y - last.y) / dt * 0.4;
-      view.player.drag(p.x - last.x, p.y - last.y); last.x = p.x; last.y = p.y; last.t = e.timeStamp;
-    });
-    const up = (e) => { if (!last) return; const still = e.timeStamp - last.t > 90; view.player.release(still ? 0 : last.vx, still ? 0 : last.vy); last = null; cv.style.cursor = ""; };
-    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-  }
-
   // un solo reloj para todo; cada vista solo se anima mientras se ve
   const views = new Set(); const visible = new WeakMap();
   const io = new IntersectionObserver((entries) => entries.forEach((en) => visible.set(en.target, en.isIntersecting)), { rootMargin: "120px" });
@@ -840,18 +818,25 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   }
 
   (async () => {
-    pics = (await Promise.all(PHOTOS.map(load))).filter(Boolean);
-    logo = await load("assets/logo-refu.png");
-    const hero = makeMini(document.getElementById("hero"));
-    add(hero);
+    // los botones cambian el modo del player de arriba sin recargarlo
+    const hero = document.getElementById("hero");
     document.querySelectorAll(".chip[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
       document.querySelectorAll(".chip[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      hero.player.setMode(btn.dataset.mode);
-      for (let i = 0; i < 40; i++) hero.frame(0.05);
+      hero.contentWindow.postMessage({ refuCamMode: btn.dataset.mode }, PLAYER_ORIGIN);
     }));
-    if (hero) interactive(hero);
+    // escenas: las fotos visibles del evento REFU; si no se pueden leer, las de ejemplo
+    try {
+      const r = await fetch(`${PLAYER_ORIGIN}/api/photos?event=${EVENT}`, { cache: "no-store" });
+      const d = await r.json();
+      const items = (d.items || []).slice(-40).reverse();
+      const imgs = await Promise.all(items.map((p) => load(p.thumbUrl || p.url)));
+      pics = imgs.filter(Boolean);
+      names = d.event && d.event.player && d.event.player.names ? items.filter((_, i) => imgs[i]).map((p) => p.name || "") : [""];
+      if (d.event && d.event.logo && d.event.logo.url) logo = await load(d.event.logo.url);
+    } catch {}
+    if (!pics.length) { pics = (await Promise.all(PHOTOS.map(load))).filter(Boolean); names = NAMES; }
+    if (!logo) logo = await load("assets/logo-refu.png");
     for (const cv of document.querySelectorAll("canvas.scene")) add(await makeScene(cv, cv.dataset.scene));
-    for (const cv of document.querySelectorAll("canvas.mini")) { const v = makeMini(cv); add(v); interactive(v); }
     if (!reduce) requestAnimationFrame(tick);
   })();
 
