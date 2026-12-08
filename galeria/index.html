@@ -186,14 +186,16 @@ footer .end img { filter: invert(1); }
 .tag { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
 
 /* ---------- para qué eventos ---------- */
-.events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+/* cinco tarjetas sin hueco: tres arriba y dos más anchas abajo, todas a la misma altura */
+.events { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
 @media (max-width: 720px) { .events { grid-template-columns: minmax(0, 1fr); } }
-.event { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: #111; }
+.event { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; background: #111; grid-column: span 2; }
+.event:nth-child(n + 4) { grid-column: span 3; aspect-ratio: auto; } /* toman la altura de la fila de arriba */
 .event img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .event div { position: absolute; inset: auto 0 0; padding: 70px 18px 18px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.78) 45%, rgba(0,0,0,.92)); display: grid; gap: 4px; }
 .event h3 { color: #fff; }
 .event p { font-size: 0.92rem; color: #dad8cf; }
-@media (max-width: 720px) { .event { aspect-ratio: 16 / 10; } }
+@media (max-width: 720px) { .event, .event:nth-child(n + 4) { grid-column: auto; aspect-ratio: 16 / 10; } }
 
 /* ---------- filtros ---------- */
 .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -292,7 +294,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         </div>
         <span class="step-num">1</span>
         <h3>Escanea el QR</h3>
-        <p>En las mesas, en la entrada o en la propia pantalla. Lleva a una dirección con el nombre del evento, por ejemplo <em>refu-cam.vercel.app/boda-ana-y-leo</em>.</p>
+        <p>En las mesas, en la entrada o en la propia pantalla. Lleva a una dirección con el nombre del evento, por ejemplo <em>galeria.refuclub.com/boda-ana-y-leo</em>.</p>
       </div>
       <div class="step">
         <div class="device" aria-hidden="true">
@@ -350,7 +352,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   </section>
 
   <div class="wrap cta-wrap">
-    <a class="cta" href="https://refu-cam.vercel.app/refu" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><line x1="50" y1="50" x2="100.0" y2="50.0"/><line x1="50" y1="50" x2="85.4" y2="85.4"/><line x1="50" y1="50" x2="50.0" y2="100.0"/><line x1="50" y1="50" x2="14.6" y2="85.4"/><line x1="50" y1="50" x2="0.0" y2="50.0"/><line x1="50" y1="50" x2="14.6" y2="14.6"/><line x1="50" y1="50" x2="50.0" y2="0.0"/><line x1="50" y1="50" x2="85.4" y2="14.6"/></svg><span>prueba la<br>cámara en<br>acción!</span></a>
+    <a class="cta" href="https://galeria.refuclub.com/refu" target="_blank" rel="noopener"><svg viewBox="0 0 100 100" aria-hidden="true" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><line x1="50" y1="50" x2="100.0" y2="50.0"/><line x1="50" y1="50" x2="85.4" y2="85.4"/><line x1="50" y1="50" x2="50.0" y2="100.0"/><line x1="50" y1="50" x2="14.6" y2="85.4"/><line x1="50" y1="50" x2="0.0" y2="50.0"/><line x1="50" y1="50" x2="14.6" y2="14.6"/><line x1="50" y1="50" x2="50.0" y2="0.0"/><line x1="50" y1="50" x2="85.4" y2="14.6"/></svg><span>prueba la<br>cámara en<br>acción!</span></a>
   </div>
 
   <section class="wrap" aria-labelledby="reproduccion">
@@ -407,20 +409,6 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="para">
-    <div class="section-head">
-      <h2 id="para">múltiples usos*</h2>
-      <p class="lead">Lo pensamos para eventos, campañas publicitarias, festejos, exposiciones, festivales y espacios culturales, pero el juego queda abierto a tu creatividad.</p>
-    </div>
-    <div class="events">
-      <div class="event"><img src="assets/uso-marcas.jpg" alt="Grupo de fotógrafas y asistentes haciendo fotos con cámaras y móviles en una presentación" loading="lazy" style="object-position: 50% 60%"><div><h3>acciones publicitarias y marcas</h3><p>Activaciones de marca, lanzamientos de productos y campañas promocionales. Integración de logos, filtros personalizados y experiencias participativas que conectan al público con la marca.</p></div></div>
-      <div class="event"><img src="assets/uso-festivales.jpg" alt="Un móvil graba a un artista en el escenario de un concierto" loading="lazy" style="object-position: 50% 40%"><div><h3>festivales y espectáculos</h3><p>Conciertos, festivales y eventos multitudinarios. El público participa y sus imágenes pasan a formar parte del espectáculo visual en pantallas gigantes.</p></div></div>
-      <div class="event"><img src="assets/uso-museos.jpg" alt="Una visitante fotografía con el móvil la cúpula de un museo" loading="lazy" style="object-position: 45% 50%"><div><h3>museos y exposiciones</h3><p>Instalaciones participativas, muestras y espacios culturales. Los visitantes generan contenido que se incorpora a una composición visual colectiva.</p></div></div>
-      <div class="event"><img src="assets/uso-empresas.jpg" alt="Compañeros de trabajo haciéndose un selfie en la oficina" loading="lazy" style="object-position: 48% 50%"><div><h3>empresas y encuentros profesionales</h3><p>Convenciones, congresos, ferias y reuniones corporativas. Una forma diferente de involucrar a los asistentes y generar contenido compartido.</p></div></div>
-      <div class="event"><img src="assets/escena-boda-novia.jpg" alt="Invitados de una boda levantando a la novia" loading="lazy"><div><h3>eventos sociales</h3><p>Bodas, cumpleaños, fiestas y celebraciones. Los invitados generan un álbum colectivo que se construye en directo y continúa después del evento.</p></div></div>
-    </div>
-  </section>
-
   <section class="wrap" aria-labelledby="filtros">
     <div class="section-head">
       <h2 id="filtros">cada foto, <em>con su propio estilo!</em></h2>
@@ -433,6 +421,20 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       <div class="filter"><img src="assets/filtro-cine.jpg" alt="Selfie de grupo con el filtro Cine" loading="lazy"><h3>cine</h3><p>Contraste, grano fino y color de foto profesional.</p></div>
     </div>
     <div class="note"><span class="muted">*Los filtros pueden customizarse según el estilo y gráfica de cada evento o marca.</span></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="para">
+    <div class="section-head">
+      <h2 id="para">múltiples usos*</h2>
+      <p class="lead">Lo pensamos para eventos, campañas publicitarias, festejos, exposiciones, festivales y espacios culturales, pero el juego queda abierto a tu creatividad.</p>
+    </div>
+    <div class="events">
+      <div class="event"><img src="assets/uso-marcas.jpg" alt="Grupo de fotógrafas y asistentes haciendo fotos con cámaras y móviles en una presentación" loading="lazy" style="object-position: 50% 60%"><div><h3>acciones publicitarias y marcas</h3><p>Activaciones de marca, lanzamientos de productos y campañas promocionales. Integración de logos, filtros personalizados y experiencias participativas que conectan al público con la marca.</p></div></div>
+      <div class="event"><img src="assets/uso-festivales.jpg" alt="Un móvil graba a un artista en el escenario de un concierto" loading="lazy" style="object-position: 50% 40%"><div><h3>festivales y espectáculos</h3><p>Conciertos, festivales y eventos multitudinarios. El público participa y sus imágenes pasan a formar parte del espectáculo visual en pantallas gigantes.</p></div></div>
+      <div class="event"><img src="assets/uso-museos.jpg" alt="Una visitante fotografía con el móvil la cúpula de un museo" loading="lazy" style="object-position: 45% 50%"><div><h3>museos y exposiciones</h3><p>Instalaciones participativas, muestras y espacios culturales. Los visitantes generan contenido que se incorpora a una composición visual colectiva.</p></div></div>
+      <div class="event"><img src="assets/uso-empresas.jpg" alt="Compañeros de trabajo haciéndose un selfie en la oficina" loading="lazy" style="object-position: 48% 50%"><div><h3>empresas y encuentros profesionales</h3><p>Convenciones, congresos, ferias y reuniones corporativas. Una forma diferente de involucrar a los asistentes y generar contenido compartido.</p></div></div>
+      <div class="event"><img src="assets/escena-boda-novia.jpg" alt="Invitados de una boda levantando a la novia" loading="lazy"><div><h3>eventos sociales</h3><p>Bodas, cumpleaños, fiestas y celebraciones. Los invitados generan un álbum colectivo que se construye en directo y continúa después del evento.</p></div></div>
+    </div>
   </section>
 
   <section class="wrap" aria-labelledby="modos">
