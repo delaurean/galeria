@@ -421,12 +421,12 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <p class="lead">Cuéntanos tu idea y te respondemos lo antes posible.</p>
         <p class="contact-mail"><a href="mailto:clubrefu@gmail.com">clubrefu@gmail.com</a></p>
       </div>
-      <form class="contact-form" id="contact-form" action="https://formsubmit.co/clubrefu@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Contacto esculturas*">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://tools.refuclub.com/esculturas/?enviado=1#contacto">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="b08c4b7b-236a-4a90-aa80-61b72708d8c5">
+        <input type="hidden" name="subject" value="Contacto esculturas*">
+        <input type="hidden" name="from_name" value="refu esculturas*">
+        <input type="hidden" name="redirect" value="https://tools.refuclub.com/esculturas/?enviado=1#contacto">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <label>nombre<input name="nombre" type="text" autocomplete="name" required></label>
         <label>teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
         <label class="full">mail<input name="email" type="email" autocomplete="email" required></label>
@@ -839,7 +839,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   }
   form.addEventListener("submit", () => {
     const nombre = form.elements.nombre.value.trim();
-    if (nombre) form.elements._subject.value = "Contacto esculturas* · " + nombre;
+    if (nombre) form.elements.subject.value = "Contacto esculturas* · " + nombre;
     const btn = form.querySelector(".contact-send"); btn.textContent = "enviando…";
   });
 })();
