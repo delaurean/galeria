@@ -171,6 +171,7 @@ footer .end img { filter: invert(1); }
 /* móvil del paso 2: la lista de esculturas de la app */
 .browser-screen { position: absolute; inset: 5%; border-radius: 16px; overflow: hidden; background: #353535; display: flex; flex-direction: column; }
 .bs-bar { display: block; width: 100%; height: auto; flex: none; }
+.bs-photo { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 0 0 14px 14px; }
 .browser-screen .app-list { border-radius: 0 0 14px 14px; padding: 10px 8px; }
 .app-list { flex: 1; min-height: 0; background: #d6d6d6; border-radius: 10px; padding: 8px 7px; display: flex; flex-direction: column; gap: 6px; color: #333; }
 .al-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px 4px; }
@@ -337,9 +338,15 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <p>Es opcional. Quien deja su email entra en el sorteo del evento. El nombre puede salir junto a la foto.</p>
       </div>
       <div class="step">
-        <div class="device ar-cam" aria-hidden="true">
-          <img class="ar-cam-img" src="assets/movil-escultura-calle.jpg" alt="">
-          <span class="ar-shutter"></span>
+        <div class="device" aria-hidden="true">
+          <div class="browser-screen">
+            <img class="bs-bar" src="assets/navegador-arriba.png" alt="">
+            <div class="bs-photo">
+              <img class="ar-cam-img" src="assets/movil-escultura-calle.jpg" alt="">
+              <span class="ar-shutter"></span>
+            </div>
+            <img class="bs-bar" src="assets/navegador-abajo.png" alt="">
+          </div>
         </div>
         <span class="step-num">4</span>
         <h3>Explora en Realidad Aumentada</h3>
