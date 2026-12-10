@@ -249,6 +249,22 @@ footer .end { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 footer .end img { height: 26px; width: auto; }
 footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-width: 90ch; }
 
+.contacto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--panel-2); border-radius: 22px; padding: clamp(18px, 3vw, 32px); box-shadow: 0 18px 50px rgba(0,0,0,.12); }
+.contact-form label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; color: var(--fg); }
+.contact-form .full { grid-column: 1 / -1; }
+.contact-form input, .contact-form textarea { font: inherit; font-weight: 400; font-size: 1rem; color: var(--fg); background: #f2f2f2; border: 0; border-radius: 12px; padding: 12px 14px; width: 100%; resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.contact-mail { font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 600; }
+.contact-mail a { color: var(--fg); text-decoration: none; background: linear-gradient(transparent 60%, var(--accent) 60%); }
+.contact-send { grid-column: 1 / -1; justify-self: start; font: inherit; font-weight: 600; font-size: 1rem; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 99px; padding: 13px 30px; cursor: pointer; }
+.contact-send:disabled { opacity: .6; cursor: default; }
+.contact-status { grid-column: 1 / -1; margin: 0; font-weight: 600; min-height: 1.2em; }
+.contact-status.ok { color: var(--fg); }
+.contact-status.error { color: #a01818; }
+.contact-send:hover { filter: brightness(.95); }
+@media (max-width: 820px) { .contacto { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .contact-form { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot img { transition: none; } }
 </style>
 
@@ -496,6 +512,29 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
         <div><h3>sin cuentas ni apps</h3><p>Los invitados no se registran ni instalan nada. No se pide ningún dato aparte de la foto y, si quieren, nombre y email.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="contacto">
+    <div class="contacto">
+      <div class="section-head">
+        <h2 id="contacto">¿trabajamos juntos?</h2>
+        <p class="lead">Cuéntanos tu idea y te respondemos lo antes posible.</p>
+        <p class="contact-mail"><a href="mailto:clubrefu@gmail.com">clubrefu@gmail.com</a></p>
+      </div>
+      <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="b08c4b7b-236a-4a90-aa80-61b72708d8c5">
+        <input type="hidden" name="subject" value="Contacto galería*">
+        <input type="hidden" name="from_name" value="refu galería*">
+        <input type="hidden" name="redirect" value="https://tools.refuclub.com/galeria/?enviado=1#contacto">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <label>nombre<input name="nombre" type="text" autocomplete="name" required></label>
+        <label>teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label class="full">mail<input name="email" type="email" autocomplete="email" required></label>
+        <label class="full">info<textarea name="info" rows="5" placeholder="Cuéntanos sobre tu proyecto" required></textarea></label>
+        <button type="submit" class="contact-send">enviar</button>
+        <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </main>
@@ -873,5 +912,19 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     track.parentElement.addEventListener("pointerleave", () => (paused = false));
     go(0); restart();
   }
+})();
+</script>
+<script>
+(() => {
+  const form = document.getElementById("contact-form"), status = document.getElementById("contact-status");
+  if (!form) return;
+  if (new URLSearchParams(location.search).has("enviado")) {
+    status.textContent = "¡Gracias! Recibimos tu mensaje y te escribimos pronto."; status.classList.add("ok");
+  }
+  form.addEventListener("submit", () => {
+    const nombre = form.elements.nombre.value.trim();
+    if (nombre) form.elements.subject.value = "Contacto galería* · " + nombre;
+    const btn = form.querySelector(".contact-send"); btn.textContent = "enviando…";
+  });
 })();
 </script>
