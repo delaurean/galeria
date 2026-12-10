@@ -421,10 +421,15 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <p class="lead">Cuéntanos tu idea y te respondemos lo antes posible.</p>
         <p class="contact-mail"><a href="mailto:clubrefu@gmail.com">clubrefu@gmail.com</a></p>
       </div>
-      <form class="contact-form" id="contact-form">
+      <form class="contact-form" id="contact-form" action="https://formsubmit.co/clubrefu@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Contacto esculturas*">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://tools.refuclub.com/esculturas/?enviado=1#contacto">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <label>nombre<input name="nombre" type="text" autocomplete="name" required></label>
         <label>teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
-        <label class="full">mail<input name="mail" type="email" autocomplete="email" required></label>
+        <label class="full">mail<input name="email" type="email" autocomplete="email" required></label>
         <label class="full">info<textarea name="info" rows="5" placeholder="Cuéntanos sobre tu proyecto" required></textarea></label>
         <button type="submit" class="contact-send">enviar</button>
         <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
@@ -826,26 +831,17 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
 })();
 </script>
 <script>
-document.getElementById("contact-form")?.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const form = e.target, btn = form.querySelector(".contact-send"), status = document.getElementById("contact-status");
-  const d = new FormData(form);
-  btn.disabled = true; btn.textContent = "enviando…"; status.textContent = ""; status.className = "contact-status";
-  try {
-    const r = await fetch("https://formsubmit.co/ajax/clubrefu@gmail.com", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        nombre: d.get("nombre"), telefono: d.get("telefono") || "-", email: d.get("mail"), info: d.get("info"),
-        _subject: "Contacto esculturas* · " + d.get("nombre"), _template: "table", _captcha: "false"
-      })
-    });
-    const res = await r.json().catch(() => ({}));
-    if (!r.ok || String(res.success) === "false") throw new Error(res.message || r.status);
-    form.reset(); status.textContent = "¡Gracias! Recibimos tu mensaje y te escribimos pronto."; status.classList.add("ok");
-  } catch (err) {
-    status.textContent = "No se pudo enviar. Escríbenos a clubrefu@gmail.com"; status.classList.add("error");
-  } finally { btn.disabled = false; btn.textContent = "enviar"; }
-});
+(() => {
+  const form = document.getElementById("contact-form"), status = document.getElementById("contact-status");
+  if (!form) return;
+  if (new URLSearchParams(location.search).has("enviado")) {
+    status.textContent = "¡Gracias! Recibimos tu mensaje y te escribimos pronto."; status.classList.add("ok");
+  }
+  form.addEventListener("submit", () => {
+    const nombre = form.elements.nombre.value.trim();
+    if (nombre) form.elements._subject.value = "Contacto esculturas* · " + nombre;
+    const btn = form.querySelector(".contact-send"); btn.textContent = "enviando…";
+  });
+})();
 </script>
 <script type="module" src="assets/model-viewer.min.js"></script>
