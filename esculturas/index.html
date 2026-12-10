@@ -184,6 +184,8 @@ footer .end img { filter: invert(1); }
 .ah-steps li { display: grid; grid-template-columns: 9px 1fr; gap: 5px; font-size: 7px; line-height: 1.3; color: #555; }
 .ah-steps li span { font-family: var(--display); font-size: 10px; line-height: 1; color: #333; }
 .ah-btn { align-self: start; margin-top: 6px; background: var(--accent); color: #111; font-weight: 600; font-size: 8.5px; padding: 6px 13px; border-radius: 99px; }
+.app-shot { flex: 1; min-height: 0; overflow: hidden; border-radius: 0 0 14px 14px; background: linear-gradient(#d6d6d6, #cbcbcb); }
+.app-shot img { display: block; width: 100%; height: auto; }
 .browser-screen .app-list { border-radius: 0 0 14px 14px; padding: 10px 8px; }
 .app-list { flex: 1; min-height: 0; background: #d6d6d6; border-radius: 10px; padding: 8px 7px; display: flex; flex-direction: column; gap: 6px; color: #333; }
 .al-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px 4px; }
@@ -373,13 +375,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <div class="device" aria-hidden="true">
           <div class="browser-screen">
             <img class="bs-bar" src="assets/navegador-arriba.png" alt="">
-            <div class="app-list" id="phone-list">
-              <div class="al-head"><span>esculturas*</span><b>4</b></div>
-              <div class="al-row on"><img src="assets/escultura-1.jpg" alt=""><small>01</small><span>escultura 1</span></div>
-              <div class="al-row"><img src="assets/escultura-2.jpg" alt=""><small>02</small><span>escultura 2</span></div>
-              <div class="al-row"><img src="assets/escultura-3.jpg" alt=""><small>03</small><span>escultura 3</span></div>
-              <div class="al-row"><img src="assets/escultura-4.jpg" alt=""><small>04</small><span>escultura 4</span></div>
-            </div>
+            <div class="app-shot"><img src="assets/movil-elige.jpg" alt=""></div>
             <img class="bs-bar" src="assets/navegador-abajo.png" alt="">
           </div>
         </div>
@@ -828,7 +824,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   // el móvil del paso 2 va cambiando de filtro
   const shots = [...document.querySelectorAll("#phone-shot img")], chips = [...document.querySelectorAll("#phone-chips span, #phone-list .al-row")];
   let f = 0;
-  if (!reduce) setInterval(() => {
+  if (!reduce && (shots.length || chips.length)) setInterval(() => {
     f = (f + 1) % (shots.length || chips.length);
     shots.forEach((im, i) => (im.style.opacity = i === f ? "1" : "0"));
     chips.forEach((ch, i) => ch.classList.toggle("on", i === f));
