@@ -196,6 +196,7 @@ footer .end img { filter: invert(1); }
 .muestra-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #ececec, #c9c9c9); box-shadow: 0 18px 50px rgba(0,0,0,.18); }
 .muestra-frame model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
 .muestra-lead { margin-top: 16px; }
+.muestra-h2 { margin-top: clamp(32px, 5vw, 52px); }
 .muestra-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
 .muestra-list li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 16px; align-items: center; }
 .muestra-list li div { display: grid; gap: 3px; }
@@ -372,10 +373,11 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <model-viewer src="assets/escultura1-gato.glb" alt="Escultura 3D: formas de colores y un gato sobre una escalera" camera-controls autoplay auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1" exposure="1.05" disable-zoom></model-viewer>
       </div>
       <div>
-        <h2 id="mostrar">¿qué podemos mostrar?</h2>
+        <h2 id="diseno">diseño y desarrollo de contenido</h2>
+        <p class="lead muestra-lead">Según tu estilo y temática, generamos contenido a medida para cada uno de tus proyectos, adaptándonos a tu estilo gráfico o creando una nueva línea en conjunto.</p>
+        <h2 id="mostrar" class="muestra-h2">¿qué podemos mostrar?</h2>
         <p class="lead muestra-lead">Cualquier contenido en 3D, también animado, puede aparecer en el espacio real con solo escanear un QR y apuntar con el móvil.</p>
         <ul class="muestra-list">
-          <li><svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></svg><div><b>Diseño y desarrollo de contenido</b><span class="muted">Según tu estilo y temática, generamos contenido a medida para cada uno de tus proyectos, adaptándonos a tu estilo gráfico o creando una nueva línea en conjunto.</span></div></li>
           <li><svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></svg><div><b>Obras artísticas</b><span class="muted">Esculturas e instalaciones digitales que se recorren como si estuvieran ahí.</span></div></li>
           <li><svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></svg><div><b>Productos</b><span class="muted">A tamaño real, para girarlos y descubrir cada detalle antes de tenerlos en la mano.</span></div></li>
           <li><svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></svg><div><b>Contenidos publicitarios</b><span class="muted">Piezas que sorprenden en la calle, en un escaparate o en un evento.</span></div></li>
