@@ -169,6 +169,9 @@ footer .end img { filter: invert(1); }
 .qr-card p { font-family: var(--display); font-style: italic; font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
 .qr-card small { font-size: 0.72rem; color: #555; }
 /* móvil del paso 2: la lista de esculturas de la app */
+.browser-screen { position: absolute; inset: 5%; border-radius: 16px; overflow: hidden; background: #353535; display: flex; flex-direction: column; }
+.bs-bar { display: block; width: 100%; height: auto; flex: none; }
+.browser-screen .app-list { border-radius: 0 0 14px 14px; padding: 10px 8px; }
 .app-list { flex: 1; min-height: 0; background: #d6d6d6; border-radius: 10px; padding: 8px 7px; display: flex; flex-direction: column; gap: 6px; color: #333; }
 .al-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px 4px; }
 .al-head span { font-family: var(--display); font-size: 14px; }
@@ -309,8 +312,8 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
       </div>
       <div class="step">
         <div class="device" aria-hidden="true">
-          <div class="app-logo"><img src="assets/logo-refu.png" alt=""></div>
-          <div class="screen-pad">
+          <div class="browser-screen">
+            <img class="bs-bar" src="assets/navegador-arriba.png" alt="">
             <div class="app-list" id="phone-list">
               <div class="al-head"><span>esculturas*</span><b>4</b></div>
               <div class="al-row on"><img src="assets/escultura-1.jpg" alt=""><small>01</small><span>escultura 1</span></div>
@@ -318,6 +321,7 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
               <div class="al-row"><img src="assets/escultura-3.jpg" alt=""><small>03</small><span>escultura 3</span></div>
               <div class="al-row"><img src="assets/escultura-4.jpg" alt=""><small>04</small><span>escultura 4</span></div>
             </div>
+            <img class="bs-bar" src="assets/navegador-abajo.png" alt="">
           </div>
         </div>
         <span class="step-num">2</span>
