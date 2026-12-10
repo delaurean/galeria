@@ -181,6 +181,9 @@ footer .end img { filter: invert(1); }
 .al-row.on small, .al-row.on span { background: linear-gradient(transparent 55%, var(--accent) 55%); color: #111; }
 .ar-shot { background: linear-gradient(#e1e1e1, #cccccc); }
 .ar-shot img { object-fit: contain; }
+/* móvil del paso 4: la escultura en la calle, con el botón de foto encima */
+.ar-cam-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ar-shutter { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); width: 50px; height: 50px; border-radius: 50%; border: 3px solid #fff; background: radial-gradient(circle, #fff 0 62%, transparent 64%); box-shadow: 0 2px 12px rgba(0,0,0,.35); }
 .sent { display: grid; place-items: center; gap: 10px; text-align: center; padding: 6px 4px 14px; }
 .sent img { width: 82%; border-radius: 8px; }
 .sent strong { font-size: 15px; }
@@ -335,17 +338,9 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <p>Es opcional. Quien deja su email entra en el sorteo del evento. El nombre puede salir junto a la foto.</p>
       </div>
       <div class="step">
-        <div class="device" aria-hidden="true">
-          <div class="app-logo"><img src="assets/logo-refu.png" alt=""></div>
-          <div class="screen-pad">
-            <div class="sent">
-              <img src="assets/movil-cine.jpg" alt="">
-              <strong>¡Foto enviada!</strong>
-              <span>Aparecerá en la pantalla en unos segundos.</span>
-              <span>Ya participas en el sorteo. ¡Suerte!</span>
-            </div>
-            <div class="btn-y">Hacer otra</div>
-          </div>
+        <div class="device ar-cam" aria-hidden="true">
+          <img class="ar-cam-img" src="assets/movil-escultura-calle.jpg" alt="">
+          <span class="ar-shutter"></span>
         </div>
         <span class="step-num">4</span>
         <h3>Súmate al álbum</h3>
