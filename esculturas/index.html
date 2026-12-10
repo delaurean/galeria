@@ -197,8 +197,9 @@ footer .end img { filter: invert(1); }
 .muestra-frame model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; --poster-color: transparent; }
 .muestra-lead { margin-top: 16px; }
 .muestra-list { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
-.muestra-list li { display: grid; gap: 3px; padding-left: 16px; border-left: 3px solid var(--accent); }
-.muestra-list b { font-weight: 600; }
+.muestra-list li { display: grid; gap: 3px; }
+.muestra-list b { font-weight: 600; display: inline-flex; align-items: center; gap: 7px; }
+.muestra-list .ast { width: 15px; height: 15px; flex: none; stroke: var(--accent); stroke-width: 11; stroke-linecap: round; }
 @media (max-width: 820px) { .muestra { grid-template-columns: minmax(0, 1fr); } }
 .render-row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: center; }
 .render-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
@@ -369,10 +370,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <h2 id="mostrar">¿qué podemos mostrar?</h2>
         <p class="lead muestra-lead">Cualquier contenido en 3D, también animado, puede aparecer en el espacio real con solo escanear un QR y apuntar con el móvil.</p>
         <ul class="muestra-list">
-          <li><b>Obras artísticas</b><span class="muted">Esculturas e instalaciones digitales que se recorren como si estuvieran ahí.</span></li>
-          <li><b>Productos</b><span class="muted">A tamaño real, para girarlos y descubrir cada detalle antes de tenerlos en la mano.</span></li>
-          <li><b>Contenidos publicitarios</b><span class="muted">Piezas que sorprenden en la calle, en un escaparate o en un evento.</span></li>
-          <li><b>Campañas de comunicación</b><span class="muted">Mensajes que la gente puede explorar, fotografiar y compartir.</span></li>
+          <li><b>Obras artísticas<svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></svg></b><span class="muted">Esculturas e instalaciones digitales que se recorren como si estuvieran ahí.</span></li>
+          <li><b>Productos<svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></svg></b><span class="muted">A tamaño real, para girarlos y descubrir cada detalle antes de tenerlos en la mano.</span></li>
+          <li><b>Contenidos publicitarios<svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></svg></b><span class="muted">Piezas que sorprenden en la calle, en un escaparate o en un evento.</span></li>
+          <li><b>Campañas de comunicación<svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M14.6 14.6l70.8 70.8M85.4 14.6 14.6 85.4"/></svg></b><span class="muted">Mensajes que la gente puede explorar, fotografiar y compartir.</span></li>
         </ul>
       </div>
     </div>
