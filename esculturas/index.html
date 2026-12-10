@@ -206,6 +206,16 @@ footer .end img { filter: invert(1); }
 .ejemplo { margin: 0; aspect-ratio: 384 / 848; border-radius: 22px; overflow: hidden; background: #bdbdbd; box-shadow: 0 18px 50px rgba(0,0,0,.18); }
 .ejemplo video { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 720px) { .ejemplos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } .ejemplo { scroll-snap-align: center; } }
+.contacto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--panel-2); border-radius: 22px; padding: clamp(18px, 3vw, 32px); box-shadow: 0 18px 50px rgba(0,0,0,.12); }
+.contact-form label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; color: var(--fg); }
+.contact-form .full { grid-column: 1 / -1; }
+.contact-form input, .contact-form textarea { font: inherit; font-weight: 400; font-size: 1rem; color: var(--fg); background: #f2f2f2; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.contact-send { grid-column: 1 / -1; justify-self: start; font: inherit; font-weight: 600; font-size: 1rem; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 99px; padding: 13px 30px; cursor: pointer; }
+.contact-send:hover { filter: brightness(.95); }
+@media (max-width: 820px) { .contacto { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .contact-form { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 820px) { .muestra { grid-template-columns: minmax(0, 1fr); } }
 .render-row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: center; }
 .render-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
@@ -398,20 +408,19 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="funciones">
-    <div class="section-head">
-      <h2 id="funciones">herramientas <em>de marketing!</em></h2>
-      <p class="lead">Nosotros nos ocupamos de la parte técnica. Esto es lo que tiene el sistema hoy:</p>
-    </div>
-    <div class="features">
-      <div class="feature"><h3>tu logo, dentro o fuera</h3><p>El logo del cliente puede ir dentro de cada foto, en la esquina que elijas, o quedarse fuera: en la web de los invitados y volando por la pantalla, con las fotos limpias.</p></div>
-      <div class="feature"><h3>dirección y QR propios</h3><p>Cada evento tiene su dirección con su nombre y su QR, listo para imprimir.</p></div>
-      <div class="feature"><h3>moderación en directo</h3><p>Cualquier foto se puede ocultar al instante desde un panel privado. Desaparece de la pantalla en segundos.</p></div>
-      <div class="feature"><h3>las nuevas, primero</h3><p>Cuando llega una foto, pasa delante. Después la pantalla sigue repasando todas.</p></div>
-      <div class="feature"><h3>cinco formatos</h3><p>El de la cámara, 4:3, 16:9, vertical 9:16 o cuadrado. También se puede subir una foto de la galería.</p></div>
-      <div class="feature"><h3>ajustes en directo</h3><p>Modo, velocidad, nombres sí o no y frecuencia del logo, sin parar la pantalla.</p></div>
-      <div class="feature"><h3>base de datos</h3><p>Al terminar, entregamos una base de datos con los emails de las personas que participan.</p></div>
-      <div class="feature destacada"><h3>¿quieres algo que no está en la lista?</h3><p>refu cam es desarrollo propio, así que se puede adaptar: filtros nuevos, otros modos de pantalla, dinámicas para el público o salidas especiales, como proyecciones de mapping o más interacción.</p></div>
+  <section class="wrap" aria-labelledby="contacto">
+    <div class="contacto">
+      <div class="section-head">
+        <h2 id="contacto">¿trabajamos juntos?</h2>
+        <p class="lead">Cuéntanos tu idea y te respondemos lo antes posible.</p>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <label>nombre<input name="nombre" type="text" autocomplete="name" required></label>
+        <label>teléfono<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label class="full">mail<input name="mail" type="email" autocomplete="email" required></label>
+        <label class="full">info<textarea name="info" rows="5" placeholder="Cuéntanos sobre tu proyecto" required></textarea></label>
+        <button type="submit" class="contact-send">enviar</button>
+      </form>
     </div>
   </section>
 
@@ -839,5 +848,13 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
     go(0); restart();
   }
 })();
+</script>
+<script>
+document.getElementById("contact-form")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const body = `Nombre: ${d.get("nombre")}\nTeléfono: ${d.get("telefono") || "-"}\nMail: ${d.get("mail")}\n\n${d.get("info")}`;
+  location.href = "mailto:clubrefu@gmail.com?subject=" + encodeURIComponent("Contacto esculturas* · " + d.get("nombre")) + "&body=" + encodeURIComponent(body);
+});
 </script>
 <script type="module" src="assets/model-viewer.min.js"></script>
