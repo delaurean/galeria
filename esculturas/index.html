@@ -168,6 +168,17 @@ footer .end img { filter: invert(1); }
 .step .qr-card p { color: #111; }
 .qr-card p { font-family: var(--display); font-style: italic; font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
 .qr-card small { font-size: 0.72rem; color: #555; }
+/* móvil del paso 2: la lista de esculturas de la app */
+.app-list { flex: 1; min-height: 0; background: #d6d6d6; border-radius: 10px; padding: 8px 7px; display: flex; flex-direction: column; gap: 6px; color: #333; }
+.al-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px 4px; }
+.al-head span { font-family: var(--display); font-size: 14px; }
+.al-head b { font-size: 9px; font-weight: 600; background: #e8e8e8; border-radius: 99px; padding: 2px 6px; }
+.al-row { display: flex; align-items: center; gap: 6px; background: #dcdcdc; border: 1px solid #b9b9b9; border-radius: 8px; padding: 4px; transition: box-shadow .3s, background .3s; }
+.al-row img { width: 40px; height: 40px; border-radius: 5px; object-fit: cover; flex: none; }
+.al-row small { font-size: 8px; font-weight: 600; color: #666; }
+.al-row span { font-family: var(--display); font-size: 13px; white-space: nowrap; }
+.al-row.on { background: #e4e4e4; box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+.al-row.on small, .al-row.on span { background: linear-gradient(transparent 55%, var(--accent) 55%); color: #111; }
 .sent { display: grid; place-items: center; gap: 10px; text-align: center; padding: 6px 4px 14px; }
 .sent img { width: 82%; border-radius: 8px; }
 .sent strong { font-size: 15px; }
@@ -297,19 +308,17 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
         <div class="device" aria-hidden="true">
           <div class="app-logo"><img src="assets/logo-refu.png" alt=""></div>
           <div class="screen-pad">
-            <div class="shot" id="phone-shot">
-              <img src="assets/movil-amarillo.jpg" alt="" data-f="0">
-              <img src="assets/movil-cine.jpg" alt="" data-f="1" style="opacity:0">
-              <img src="assets/movil-invertir.jpg" alt="" data-f="2" style="opacity:0">
-              <img src="assets/movil-natural.jpg" alt="" data-f="3" style="opacity:0">
+            <div class="app-list" id="phone-list">
+              <div class="al-head"><span>esculturas*</span><b>4</b></div>
+              <div class="al-row on"><img src="assets/escultura-1.jpg" alt=""><small>01</small><span>escultura 1</span></div>
+              <div class="al-row"><img src="assets/escultura-2.jpg" alt=""><small>02</small><span>escultura 2</span></div>
+              <div class="al-row"><img src="assets/escultura-3.jpg" alt=""><small>03</small><span>escultura 3</span></div>
+              <div class="al-row"><img src="assets/escultura-4.jpg" alt=""><small>04</small><span>escultura 4</span></div>
             </div>
-            <div class="mini-chips" id="phone-chips"><span class="on">Amarillo</span><span>Cine</span><span>Invertir</span><span>Natural</span></div>
-            <div class="mini-chips"><span class="on">Cámara</span><span>4:3</span><span>16:9</span><span>9:16</span><span>1:1</span></div>
-            <div class="shutter-row"><i></i><b></b><i></i></div>
           </div>
         </div>
         <span class="step-num">2</span>
-        <h3>Customiza tu foto</h3>
+        <h3>Elige la escultura que quieres visitar</h3>
         <p>Ven el filtro en directo antes de disparar. Pueden elegir el formato, usar el temporizador o subir una foto de su galería.</p>
       </div>
       <div class="step">
@@ -821,10 +830,10 @@ footer small { color: var(--muted); font-size: 0.8rem; line-height: 1.6; max-wid
   })();
 
   // el móvil del paso 2 va cambiando de filtro
-  const shots = [...document.querySelectorAll("#phone-shot img")], chips = [...document.querySelectorAll("#phone-chips span")];
+  const shots = [...document.querySelectorAll("#phone-shot img")], chips = [...document.querySelectorAll("#phone-chips span, #phone-list .al-row")];
   let f = 0;
   if (!reduce) setInterval(() => {
-    f = (f + 1) % shots.length;
+    f = (f + 1) % (shots.length || chips.length);
     shots.forEach((im, i) => (im.style.opacity = i === f ? "1" : "0"));
     chips.forEach((ch, i) => ch.classList.toggle("on", i === f));
   }, 1800);
